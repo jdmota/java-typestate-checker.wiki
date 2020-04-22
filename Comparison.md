@@ -8,8 +8,8 @@ This table compares the checking capabilities between different versions of Mung
 | Decisions on enum values | ✔️ | ✔️ | [basic-checking][t1]
 | Decisions on boolean values |  | ✔️ | [boolean-decision][t2]
 | @MungoState |  | ✔️ | TODO
-| Nullness checks |  | ✔️ | TODO
-| Linearity checks |  | 🟨 [1] | TODO
+| Nullness checking |  | ✔️ | [nullness-checking][t3]
+| Linearity checking |  | 🟨 [1] | TODO
 | Force protocol completion | ✔️ [2] | ✔️ | TODO
 | Class analysis |  | ✔️ | TODO
 | Protocol definitions for libraries |  |  | TODO
@@ -23,3 +23,4 @@ This table compares the checking capabilities between different versions of Mung
 
 [t1]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/basic-checking
 [t2]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/boolean-decision
+[t3]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/nullness-checking
