@@ -14,6 +14,7 @@
     - Comparision table
         - Code that gets parsed
         - Features
+    - Contact Mungo developers because of the issues found.
 - Version 2.0
     - Finer ownership control than linearity
 - Version 3.0
