@@ -10,16 +10,15 @@ This table compares the checking capabilities between different versions of Mung
 | @MungoState |  | ✔️ | TODO
 | Nullness checking |  | ✔️ | [nullness-checking][t3]
 | Linearity checking |  | 🟨 [1] | TODO
-| Force protocol completion | ✔️ [2] | ✔️ | TODO
+| Force protocol completion | 🟨 | ✔️ | TODO
 | Class analysis |  | ✔️ | TODO
 | Protocol definitions for libraries |  |  | TODO
 | Droppable objects |  |  | TODO
 | Generics |  |  | TODO
 | Collections |  |  | TODO
-| Improved flow analysis |  |  | TODO
+| Improved flow analysis |  | ✔️ | TODO
 
-1. Some corner cases are not handled
-2. Can be broken if objects are not used linearly
+1. Some corner cases are not handled, namely, if an object with protocol is referenced in an object without protocol.
 
 [t1]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/basic-checking
 [t2]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/boolean-decision
