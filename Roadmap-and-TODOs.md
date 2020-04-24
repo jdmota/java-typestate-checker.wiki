@@ -122,10 +122,11 @@
 ## Proposals from thesis plan
 
 - [x] Replacing the mungo.lib.Boolean enumeration with the standard boolean
-    - Done in v1. Out of the box with Checker
+    - Done in v1. Out of the box with Checker.
 - [x] Improving of flow analysis around loops and switch statements
-    - Done in v1. Out of the box with Checker
-- [ ] Recognition of decisions made with if statements
+    - Done in v1. Out of the box with Checker and [3204d2](https://github.com/jdmota/abcd-mungo/commit/3204d201eea3bc34c17abfa68ec21ec44b16aa11).
+- [x] Recognition of decisions made with if statements
+    - Done in v1. Commit [3204d2](https://github.com/jdmota/abcd-mungo/commit/3204d201eea3bc34c17abfa68ec21ec44b16aa11).
 - [ ] Ability to associate protocol definitions with already present classes or interfaces
 - [ ] Adding support for droppable objects
 - [ ] Generics
