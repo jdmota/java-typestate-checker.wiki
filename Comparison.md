@@ -13,9 +13,9 @@ This table compares the checking capabilities between different versions of Mung
 | Force protocol completion | ✔️ | ✔️ | [protocol-completion][protocol-completion]
 | Class analysis |  | ✔️ | [class-analysis][class-analysis]
 | Protocol definitions for libraries |  |  | [iterator-attempt1][iterator-attempt1]
-| Droppable objects |  |  | TODO
-| Generics |  |  | TODO
-| Collections |  |  | TODO
+| Droppable objects |  |  | [droppable-objects][droppable-objects]
+| Generics |  |  | [generics][generics]
+| Collections |  |  | [auction][auction]
 | Improved flow analysis<br>Recognition of decisions in `if`'s |  | ✔️ [5] | iterator-attempt[[2][iterator-attempt2], [3][iterator-attempt3], [4][iterator-attempt4], [5][iterator-attempt5], [6][iterator-attempt6], [7][iterator-attempt7]]<br>[original-mungo-continue-issue][original-mungo-continue-issue]
 
 Note: All checking and protocol completion enforcement depend on linearity. When linearity fails, it is possible to produce a false positive.
@@ -33,6 +33,9 @@ Note: All checking and protocol completion enforcement depend on linearity. When
 [linearity-checking]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/linearity-checking
 [protocol-completion]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/protocol-completion
 [class-analysis]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/class-analysis
+[droppable-objects]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/droppable-objects
+[generics]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/generics
+[auction]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/auction
 [iterator-attempt1]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/iterator-attempt1
 [iterator-attempt2]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/iterator-attempt2
 [iterator-attempt3]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/iterator-attempt3
