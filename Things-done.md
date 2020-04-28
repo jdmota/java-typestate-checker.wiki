@@ -1,0 +1,1 @@
+- [Reported bug in Checker](https://github.com/typetools/checker-framework/issues/3267)
