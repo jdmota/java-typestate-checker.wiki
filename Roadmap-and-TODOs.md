@@ -79,6 +79,7 @@
 
 #### Corners cases to fix in later versions
 
+- If an object is moved to a method which we do not have the code for, we are not ensuring protocol completion.
 - We are not detecting moves of objects inside other objects (to variables or different closures)
 - We are not enforcing protocol completeness for objects inside other objects
 - We are not detecting moves to its own method
