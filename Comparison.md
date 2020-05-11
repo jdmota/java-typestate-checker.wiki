@@ -16,7 +16,7 @@ This table compares the checking capabilities between different versions of Mung
 | Droppable objects |  |  | [droppable-objects][droppable-objects]
 | Generics |  |  | [generics][generics]
 | Collections |  |  | [auction][auction]
-| Improved flow analysis<br>Recognition of decisions with equality checks |  | ✔️ [6] | iterator-attempt[[2][iterator-attempt2], [3][iterator-attempt3], [4][iterator-attempt4], [5][iterator-attempt5], [6][iterator-attempt6], [7][iterator-attempt7]]<br>[original-mungo-continue-issue][original-mungo-continue-issue]
+| Improved flow analysis<br>Recognition of decisions with equality checks |  | ✔️ [6] | iterator-attempt[[2][iterator-attempt2], [3][iterator-attempt3], [4][iterator-attempt4], [5][iterator-attempt5], [6][iterator-attempt6], [7][iterator-attempt7]]<br>[original-mungo-flow-issue-1][original-mungo-flow-issue-1]<br>[original-mungo-flow-issue-2][original-mungo-flow-issue-2]
 
 Note: All checking and protocol completion enforcement depend on linearity. When linearity fails, it is possible to produce a false positive.
 
@@ -46,4 +46,6 @@ Note: All checking and protocol completion enforcement depend on linearity. When
 [iterator-attempt5]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/iterator-attempt5
 [iterator-attempt6]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/iterator-attempt6
 [iterator-attempt7]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/iterator-attempt7
-[original-mungo-continue-issue]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/original-mungo-continue-issue
+[original-mungo-flow-issue-1]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/original-mungo-flow-issue-1
+[original-mungo-flow-issue-2]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/original-mungo-flow-issue-2
+[original-mungo-crashes]: https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/original-mungo-crashes
