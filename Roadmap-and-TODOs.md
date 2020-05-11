@@ -143,6 +143,7 @@
 
 ### Other features
 
+- [ ] Understand that exceptions and `System.exit(1);` will interrupt execution, and leave objects without completion
 - [ ] Support state change depending on exceptions
 - [ ] Inheritance? Protocols in interfaces?
     - What if a class has a protocol, and implements an interface with a protocol as well?
