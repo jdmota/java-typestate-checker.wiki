@@ -19,6 +19,8 @@
             - [original-mungo-continue-issue](https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/original-mungo-continue-issue)
             - [original-mungo-lambda-issue](https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/original-mungo-lambda-issue)
             - And other crashes found in some code examples.
+            - `@mungo.lib.Typestate("CProtocol")` is not recognized
+            - `@Typestate("CProtocol")` does not detect the protocol, but it is used on the demos
         - Meaning of some errors: [linearity-checking](https://github.com/jdmota/abcd-mungo/tree/jdmota/examples/comparison/linearity-checking)
 - Version 2.0
     - Finer ownership control than linearity
