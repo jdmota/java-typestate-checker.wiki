@@ -77,6 +77,8 @@
 
 ### Version 2.0
 
+- [x] Improve analysis of classes without protocol ([ace740](https://github.com/jdmota/abcd-mungo/commit/ace740b69577bff1f237fbf101e12947ef3a7698))
+- [ ] Fix corner cases from version 1.0
 - [ ] Relax linear use of objects with protocol
     - [ ] Implement some type of ownership/borrowing system like Rust?
     - [ ] Check that if an object is moved to a different closure, that object is used to completion
