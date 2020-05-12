@@ -143,6 +143,7 @@
 
 ### Other features
 
+- [ ] Inference. To avoid too much need for annotations.
 - [ ] Understand that exceptions and `System.exit(1);` will interrupt execution, and leave objects without completion
 - [ ] Support state change depending on exceptions
 - [ ] Inheritance? Protocols in interfaces?
