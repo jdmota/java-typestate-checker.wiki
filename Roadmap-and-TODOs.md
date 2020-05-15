@@ -56,12 +56,12 @@
     - Uses of `wrapper.object` or `Wrapper.this.object` inside different closure break linearity
     - Calls of `wrapper.getObject()` or `Wrapper.this.getObject()` inside different closure break linearity
     - Overrides like `wrapper.object = foo;` where the previous value is not ensured to have its protocol completed
-  - `use(::getObject)`
+  - `use(wrapper::getObject)`
     - There is an implicit move here
-  - `object.use(object)` or `wrapper.getObject().use(wrapper.getObject())`
-    - This breaks linearly and allows an object to move its own protocol
   - `use(iterator::next)`
     - State might change without we noticing it
+  - `object.use(object)` or `wrapper.getObject().use(wrapper.getObject())`
+    - This breaks linearly and allows an object to move its own protocol
 - How Rust handles similar examples: [playground example](https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=ec6688ff3bb3853e2af14d5afe21b28e)
 
 ### Version 2.0
@@ -70,6 +70,7 @@
     - [x] Improve analysis of classes without protocol ([ace740](https://github.com/jdmota/abcd-mungo/commit/ace740b69577bff1f237fbf101e12947ef3a7698))
     - [x] Apply all possible types to generics and return types of methods which code we do not own ([b33f7d](https://github.com/jdmota/abcd-mungo/commit/b33f7dea4b5f4180ff27e232a9fbf6a69219093d))
     - [x] Error if object with protocol is moved to a method/field which code we do not own ([2d54a9](https://github.com/jdmota/abcd-mungo/commit/2d54a91242d6476b052c9a8f337ecfcfb08c95fc))
+    - [x] Do not allow method references of objects with protocol ([1acc02](https://github.com/jdmota/abcd-mungo/commit/1acc0205fb14e315cb3f24b9d10915476241da98))
     - [ ] Other corner cases
 - [ ] Relax linear use of objects with protocol
     - [ ] Implement some type of ownership/borrowing system like Rust?
