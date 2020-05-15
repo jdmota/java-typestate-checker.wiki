@@ -80,7 +80,7 @@
 - [ ] Fix corner cases from version 1.0
     - [x] Improve analysis of classes without protocol ([ace740](https://github.com/jdmota/abcd-mungo/commit/ace740b69577bff1f237fbf101e12947ef3a7698))
     - [x] Apply all possible types to generics and return types of methods which code we do not own ([b33f7d](https://github.com/jdmota/abcd-mungo/commit/b33f7dea4b5f4180ff27e232a9fbf6a69219093d))
-    - [x] Error if object with protocol is moved to a method/field which code we do not own ([6f0360](https://github.com/jdmota/abcd-mungo/commit/6f03603aca59fa01239c6aba3b21b8ab1fc0c6c7))
+    - [x] Error if object with protocol is moved to a method/field which code we do not own ([2d54a9](https://github.com/jdmota/abcd-mungo/commit/2d54a91242d6476b052c9a8f337ecfcfb08c95fc))
     - [ ] Other corner cases
 - [ ] Relax linear use of objects with protocol
     - [ ] Implement some type of ownership/borrowing system like Rust?
