@@ -56,24 +56,13 @@
     - Uses of `wrapper.object` or `Wrapper.this.object` inside different closure break linearity
     - Calls of `wrapper.getObject()` or `Wrapper.this.getObject()` inside different closure break linearity
     - Overrides like `wrapper.object = foo;` where the previous value is not ensured to have its protocol completed
-  - `use(::getIterator)`
+  - `use(::getObject)`
     - There is an implicit move here
-  - `object.use(object)`
+  - `object.use(object)` or `wrapper.getObject().use(wrapper.getObject())`
     - This breaks linearly and allows an object to move its own protocol
-    - Conceptually the same as `use(object, object)`, where the first argument is the `this`
-    - If we mark the first `object` as moved, then how can one use the protocol?
-        - Example: with `iterator.next()` (like `next(iterator)`), we do not actually want to "move" `iterator`...
-    - Wait for next version where borrowing concept is introduced?
-        - The first `object` would be borrowed. The second `object` would error because it was a second borrow.
-  - `wrapper.getObject().use(wrapper.getObject())`
-    - This problem gets detected IFF `wrapper` has protocol, thanks to class analysis (see `JavaIteratorWrapper7` example)
-    - Whatever is in the `return` statement of `getObject` will get "moved", so calling `getObject` again is an error since `MovedType` is not compatible with the return type
+  - `use(iterator::next)`
+    - State might change without we noticing it
 - How Rust handles similar examples: [playground example](https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=ec6688ff3bb3853e2af14d5afe21b28e)
-- Possible solutions to some of these:
-  1. Only allow objects with protocol to hold other objects with protocol AND:
-      - Disallow public field access OR
-      - Consider public field access like a method call (part of the protocol)
-  2. Think of closures as objects with protocol (that forces its use) and that store references to other objects
 
 ### Version 2.0
 
@@ -85,6 +74,7 @@
 - [ ] Relax linear use of objects with protocol
     - [ ] Implement some type of ownership/borrowing system like Rust?
     - [ ] Check that if an object is moved to a different closure, that object is used to completion
+        - Think of closures as objects with protocol (that forces its use) and that store references to other objects
     - [ ] Only owned objects can have its protocol completed unless the owner is in scope
         - For example, iterating over a collection and completing the protocol of its elements would be allowed if we could update the collection's type information indicating that it is holding to "ended" objects
 
