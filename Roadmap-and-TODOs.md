@@ -73,6 +73,7 @@
     - [x] Do not allow method references of objects with protocol ([1acc02](https://github.com/jdmota/abcd-mungo/commit/1acc0205fb14e315cb3f24b9d10915476241da98))
     - [x] Detect moves to its own method ([ebd91d](https://github.com/jdmota/abcd-mungo/commit/ebd91dd15877382a53792e1f5762efef68b47415))
 - [x] Add ability to specify the state of a parameter after a method call with `@MungoStateAfter` ([c86513](https://github.com/jdmota/abcd-mungo/commit/c865138bdfb013a083dce78f83b12b8edb24563e))
+- [x] Ability to associate protocol definitions with already present classes or interfaces ([0446c2](https://github.com/jdmota/abcd-mungo/commit/0446c29ee693ebbbe78648f798f451b84d9896c2))
 
 ### Version 3.0
 
@@ -87,7 +88,8 @@
     - Done in v1. Out of the box with Checker and [3204d2](https://github.com/jdmota/abcd-mungo/commit/3204d201eea3bc34c17abfa68ec21ec44b16aa11).
 - [x] Recognition of decisions made with if statements
     - Done in v1. Commit [3204d2](https://github.com/jdmota/abcd-mungo/commit/3204d201eea3bc34c17abfa68ec21ec44b16aa11).
-- [ ] Ability to associate protocol definitions with already present classes or interfaces
+- [x] Ability to associate protocol definitions with already present classes or interfaces
+    - Done in v2. Commit [0446c2](https://github.com/jdmota/abcd-mungo/commit/0446c29ee693ebbbe78648f798f451b84d9896c2).
 - [ ] Adding support for droppable objects
 - [ ] Generics
 - [ ] Collections support
