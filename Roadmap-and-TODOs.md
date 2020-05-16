@@ -72,6 +72,7 @@
     - [x] Error if object with protocol is moved to a method/field which code we do not own ([2d54a9](https://github.com/jdmota/abcd-mungo/commit/2d54a91242d6476b052c9a8f337ecfcfb08c95fc))
     - [x] Do not allow method references of objects with protocol ([1acc02](https://github.com/jdmota/abcd-mungo/commit/1acc0205fb14e315cb3f24b9d10915476241da98))
     - [x] Detect moves to its own method ([ebd91d](https://github.com/jdmota/abcd-mungo/commit/ebd91dd15877382a53792e1f5762efef68b47415))
+- [x] Add ability to specify the state of a parameter after a method call with `@MungoStateAfter` ([c86513](https://github.com/jdmota/abcd-mungo/commit/c865138bdfb013a083dce78f83b12b8edb24563e))
 - [ ] Relax linear use of objects with protocol
     - [ ] Implement some type of ownership/borrowing system like Rust?
     - [ ] Check that if an object is moved to a different closure, that object is used to completion
