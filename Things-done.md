@@ -37,5 +37,6 @@
     - [x] Basic implementation ([09deac](https://github.com/jdmota/abcd-mungo/commit/09deac29f682cdb8e66b19d28c7845ebaabf1c07) and [202607](https://github.com/jdmota/abcd-mungo/commit/202607ba3637624040ebeb5c2f193ce65154a310))
     - [x] Make sure that if protocol completes, all objects inside that object also get their protocol completed ([01cc8e](https://github.com/jdmota/abcd-mungo/commit/01cc8e640c4cbccbfa9472815b4043f585a8a1e0))
     - [x] Forbid object with protocol from calling its own public methods ([022107](https://github.com/jdmota/abcd-mungo/commit/022107fb93a87c8d748f8c7b405f1ce9218f4ae0))
+- [x] Recognition of decisions made with if statements ([3204d2](https://github.com/jdmota/abcd-mungo/commit/3204d201eea3bc34c17abfa68ec21ec44b16aa11))
 - [x] Validate protocols: check if there are duplicate transitions, if types exist, if decision states include all labels, etc... ([e6a1d0](https://github.com/jdmota/abcd-mungo/commit/e6a1d06ac5f64daa82d3c78ab6218304b2a1665e) and [aba5ac](https://github.com/jdmota/abcd-mungo/commit/aba5ac19894fb5fdd9a0cc556821c687c9c20df6))
 - [x] Fix unnecessary errors reported by Checker ([62daab](https://github.com/jdmota/abcd-mungo/commit/62daab1092be17c963dce3c57f52cc966a449125))
