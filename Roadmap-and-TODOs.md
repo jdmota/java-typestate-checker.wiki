@@ -73,12 +73,6 @@
     - [x] Do not allow method references of objects with protocol ([1acc02](https://github.com/jdmota/abcd-mungo/commit/1acc0205fb14e315cb3f24b9d10915476241da98))
     - [x] Detect moves to its own method ([ebd91d](https://github.com/jdmota/abcd-mungo/commit/ebd91dd15877382a53792e1f5762efef68b47415))
 - [x] Add ability to specify the state of a parameter after a method call with `@MungoStateAfter` ([c86513](https://github.com/jdmota/abcd-mungo/commit/c865138bdfb013a083dce78f83b12b8edb24563e))
-- [ ] Relax linear use of objects with protocol
-    - [ ] Implement some type of ownership/borrowing system like Rust?
-    - [ ] Check that if an object is moved to a different closure, that object is used to completion
-        - Think of closures as objects with protocol (that forces its use) and that store references to other objects
-    - [ ] Only owned objects can have its protocol completed unless the owner is in scope
-        - For example, iterating over a collection and completing the protocol of its elements would be allowed if we could update the collection's type information indicating that it is holding to "ended" objects
 
 ### Version 3.0
 
@@ -97,13 +91,10 @@
 - [ ] Adding support for droppable objects
 - [ ] Generics
 - [ ] Collections support
-    - Done in part: if a method is available in all states, its call is allowed.
-    - This allows one to check the current state of an object.
 - [ ] Adding support for state transitions depending on method arguments
 
 ### Other features
 
-- [ ] Inference. To avoid too much need for annotations.
 - [ ] Understand that exceptions and `System.exit(1);` will interrupt execution, and leave objects without completion
 - [ ] Support state change depending on exceptions
 - [ ] Inheritance? Protocols in interfaces?
@@ -111,6 +102,13 @@
     - Test if a protocol is a subtype of other protocol? How so?
     - What happens if we cast an object with protocol to `Object`? How to ensure its completeness? And casting back to its original class?
     - Disallow casting of ended, moved, null...
+- [ ] Inference. To avoid too much need for annotations.
+- [ ] Relax linear use of objects with protocol
+    - [ ] Implement some type of ownership/borrowing system like Rust?
+    - [ ] Check that if an object is moved to a different closure, that object is used to completion
+        - Think of closures as objects with protocol (that forces its use) and that store references to other objects
+    - [ ] Only owned objects can have its protocol completed unless the owner is in scope
+        - For example, iterating over a collection and completing the protocol of its elements would be allowed if we could update the collection's type information indicating that it is holding to "ended" objects
 - [ ] Memory leak detector
     - Make sure collections do not hold onto "ended" objects for too long
     - Warn if an object may be dropped (i.e. is in a state with `drop: end`) but it is being held onto
