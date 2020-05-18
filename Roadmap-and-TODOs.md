@@ -75,6 +75,7 @@
 - [x] Add ability to specify the state of a parameter after a method call with `@MungoStateAfter` ([c86513](https://github.com/jdmota/abcd-mungo/commit/c865138bdfb013a083dce78f83b12b8edb24563e))
 - [x] Ability to associate protocol definitions with already present classes or interfaces ([0446c2](https://github.com/jdmota/abcd-mungo/commit/0446c29ee693ebbbe78648f798f451b84d9896c2))
 - [x] Add support for stub files ([38a3ed](https://github.com/jdmota/abcd-mungo/commit/38a3edc751575de7b320b0192f8f406cb2f93131))
+- [x] Add support for droppable objects ([50f8e5](https://github.com/jdmota/abcd-mungo/commit/50f8e56e913654e66c3fc1ecfe7d8be91e60da11))
 
 ### Version 3.0
 
@@ -91,7 +92,8 @@
     - Done in v1. Commit [3204d2](https://github.com/jdmota/abcd-mungo/commit/3204d201eea3bc34c17abfa68ec21ec44b16aa11).
 - [x] Ability to associate protocol definitions with already present classes or interfaces
     - Done in v2. Commit [0446c2](https://github.com/jdmota/abcd-mungo/commit/0446c29ee693ebbbe78648f798f451b84d9896c2).
-- [ ] Adding support for droppable objects
+- [x] Adding support for droppable objects
+    - Done in v2. Commit [50f8e5](https://github.com/jdmota/abcd-mungo/commit/50f8e56e913654e66c3fc1ecfe7d8be91e60da11).
 - [ ] Generics
 - [ ] Collections support
 - [ ] Adding support for state transitions depending on method arguments
