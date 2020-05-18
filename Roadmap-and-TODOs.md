@@ -74,6 +74,7 @@
     - [x] Detect moves to its own method ([ebd91d](https://github.com/jdmota/abcd-mungo/commit/ebd91dd15877382a53792e1f5762efef68b47415))
 - [x] Add ability to specify the state of a parameter after a method call with `@MungoStateAfter` ([c86513](https://github.com/jdmota/abcd-mungo/commit/c865138bdfb013a083dce78f83b12b8edb24563e))
 - [x] Ability to associate protocol definitions with already present classes or interfaces ([0446c2](https://github.com/jdmota/abcd-mungo/commit/0446c29ee693ebbbe78648f798f451b84d9896c2))
+- [x] Add support for stub files ([38a3ed](https://github.com/jdmota/abcd-mungo/commit/38a3edc751575de7b320b0192f8f406cb2f93131))
 
 ### Version 3.0
 
