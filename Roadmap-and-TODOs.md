@@ -76,6 +76,7 @@
 - [x] Ability to associate protocol definitions with already present classes or interfaces ([0446c2](https://github.com/jdmota/abcd-mungo/commit/0446c29ee693ebbbe78648f798f451b84d9896c2))
 - [x] Add support for stub files ([38a3ed](https://github.com/jdmota/abcd-mungo/commit/38a3edc751575de7b320b0192f8f406cb2f93131))
 - [x] Add support for droppable objects ([50f8e5](https://github.com/jdmota/abcd-mungo/commit/50f8e56e913654e66c3fc1ecfe7d8be91e60da11))
+- [x] Rename `@MungoStateAfter` to `@MungoEnsures`. Add `@MungoRequires` for parameter types and use `@MungoState` for return types ([e7e810](https://github.com/jdmota/abcd-mungo/commit/e7e8101c5f45c89f11a5c5e18099b072c688a85d))
 
 ### Version 3.0
 
@@ -95,7 +96,7 @@
     - Done in v2. Commit [0446c2](https://github.com/jdmota/abcd-mungo/commit/0446c29ee693ebbbe78648f798f451b84d9896c2).
 - [x] Adding support for droppable objects
     - Done in v2. Commit [50f8e5](https://github.com/jdmota/abcd-mungo/commit/50f8e56e913654e66c3fc1ecfe7d8be91e60da11).
-- [ ] Generics
+- [ ] Generics support
 - [ ] Collections support
 - [ ] Adding support for state transitions depending on method arguments
 
