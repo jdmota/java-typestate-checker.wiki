@@ -79,8 +79,9 @@
 
 ### Version 3.0
 
-- [ ] Collections support
+- [ ] Inheritance? Protocols in interfaces?
 - [ ] Generics support
+- [ ] Collections support
 
 ## Proposals from thesis plan
 
