@@ -128,5 +128,61 @@ o2.setF(o3);
 o1.setF(o2);
 ```
 
-TODO
+**Cycle 1 (with public `o.f`)**
 
+```java
+// o1 -> o1
+CircularField o1 = new CircularField();
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+o1.f = o1;
+// :: error: (Cannot call finish on moved value)
+o1.finish();
+```
+
+**Cycle 2 (with public `o.f`)**
+
+```java
+// o1 -> o2 -> o1
+CircularField o1 = new CircularField();
+CircularField o2 = new CircularField();
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+o1.f = o2;
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+// :: error: (Cannot access f on moved value)
+o2.f = o1;
+```
+
+**Cycle 3 (with public `o.f`)**
+
+```java
+// o1 -> o2 -> o3 -> o1
+CircularField o1 = new CircularField();
+CircularField o2 = new CircularField();
+CircularField o3 = new CircularField();
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+o1.f = o2;
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+// :: error: (Cannot access f on moved value)
+o2.f = o3;
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+// :: error: (Cannot access f on moved value)
+o3.f = o1;
+```
+
+**Cycle 3 reversed (with public `o.f`)**
+
+```java
+// o1 -> o2 -> o3 -> o1
+CircularField o1 = new CircularField();
+CircularField o2 = new CircularField();
+CircularField o3 = new CircularField();
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+o3.f = o1;
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+o2.f = o3;
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+// :: error: (Cannot access f on moved value)
+o1.f = o2;
+```
+
+TODO
