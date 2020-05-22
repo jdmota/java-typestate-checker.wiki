@@ -40,4 +40,44 @@ o1.setF(o2);
 o1.finish();
 ```
 
+**Chain 1 (with public `o.f`)**
+
+```java
+// o1 -> o2
+CircularField o1 = new CircularField();
+CircularField o2 = new CircularField();
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+o1.f = o2;
+o1.finish();
+```
+
+**Chain 2 (with public `o.f`)**
+
+```java
+// o1 -> o2 -> o3
+CircularField o1 = new CircularField();
+CircularField o2 = new CircularField();
+CircularField o3 = new CircularField();
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+o1.f = o2;
+// :: error: (Cannot access f on moved value)
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+o2.f = o3;
+o1.finish();
+```
+
+**Chain 3 (with public `o.f`)**
+
+```java
+// o1 -> o2 -> o3
+CircularField o1 = new CircularField();
+CircularField o2 = new CircularField();
+CircularField o3 = new CircularField();
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+o2.f = o3;
+// :: error: (Cannot override because object has not ended its protocol. Type: CircularField{Start} | Ended | Moved | Null)
+o1.f = o2;
+o1.finish();
+```
+
 TODO
