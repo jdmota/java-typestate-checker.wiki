@@ -28,7 +28,7 @@ o2.setF(o3);
 o1.finish();
 ```
 
-**Chain 3 (with `setF()`)**
+**Chain 2 reversed (with `setF()`)**
 
 ```java
 // o1 -> o2 -> o3
@@ -66,7 +66,7 @@ o2.f = o3;
 o1.finish();
 ```
 
-**Chain 3 (with public `o.f`)**
+**Chain 2 reversed (with public `o.f`)**
 
 ```java
 // o1 -> o2 -> o3
@@ -80,4 +80,53 @@ o1.f = o2;
 o1.finish();
 ```
 
+**Cycle 1 (with `setF()`)**
+
+```java
+// o1 -> o1
+Circular o1 = new Circular();
+// :: error: (argument.type.incompatible)
+o1.setF(o1);
+o1.finish();
+```
+
+**Cycle 2 (with `setF()`)**
+
+```java
+// o1 -> o2 -> o1
+Circular o1 = new Circular();
+Circular o2 = new Circular();
+o1.setF(o2);
+// :: error: (Cannot call setF on moved value)
+o2.setF(o1);
+```
+
+**Cycle 3 (with `setF()`)**
+
+```java
+// o1 -> o2 -> o3 -> o1
+Circular o1 = new Circular();
+Circular o2 = new Circular();
+Circular o3 = new Circular();
+o1.setF(o2);
+// :: error: (Cannot call setF on moved value)
+o2.setF(o3);
+// :: error: (Cannot call setF on moved value)
+o3.setF(o1);
+```
+
+**Cycle 3 reversed (with `setF()`)**
+
+```java
+// o1 -> o2 -> o3 -> o1
+Circular o1 = new Circular();
+Circular o2 = new Circular();
+Circular o3 = new Circular();
+o3.setF(o1);
+o2.setF(o3);
+// :: error: (Cannot call setF on moved value)
+o1.setF(o2);
+```
+
 TODO
+
