@@ -1,7 +1,5 @@
 The following examples test if the new implementation of Mungo currently enforces linearity, specially in some corner cases dealing with objects holding references to other objects and potentially producing a circular reference. All these examples are available here: [tests/linearity](https://github.com/jdmota/abcd-mungo/tree/jdmota/tests/linearity).
 
-The examples make use of some dummy objects: `ObjWithSetter` and `ObjWithPrivField.`
-
 ## Contents:
 
 - [Examples with ObjWithSetter](#objwithsetter)
@@ -12,7 +10,7 @@ The examples make use of some dummy objects: `ObjWithSetter` and `ObjWithPrivFie
 
 [Top](#contents)
 
-The following code examples make use of objects from the class `ObjWithSetter`. Objects of this class have a private field `f`, which stores a reference to another `ObjWithSetter` object. To ensure completion, there is a `finish` method which transits the state to `end`. Examples using this object, assign a value to the field using the `setF` method.
+The code examples in this section make use of objects from the class `ObjWithSetter`. Objects of this class have a private field `f`, which stores a reference to another `ObjWithSetter` object. To ensure completion, there is a `finish` method which transits the state to `end`. Examples using this object, assign a value to the field using the `setF` method, which can only be called once, according to the protocol.
 
 ```java
 @Typestate("ObjWithSetter")
@@ -51,7 +49,7 @@ o1.setF(o2);
 o1.finish();
 ```
 
-The following example is similar to the previous one, except a third object is introduced. The first object will point to the second, and the second to the third. There is one error reported. Since the second object was "moved" to the first one, it cannot be used anymore.
+The following example is similar to the previous one, except a third object is introduced. The first object will point to the second, and the second to the third. This code produces an error. Since the second object was "moved" to the first one, by the first `setF` call, it cannot be used anymore, so the second `setF` call is not allowed.
 
 ```java
 // o1 -> o2 -> o3
@@ -76,7 +74,7 @@ o1.setF(o2);
 o1.finish();
 ```
 
-The following example attempts to create a circular reference, when an object is referenced from itself. This example produces an error. When a method on an object is called, that object is temporarily considered "moved", and only after the method call, the object is available again. In the example, when the checker encounters `o1.setF`, it marks `o1` as "moved", and then, when checking the arguments, it will find that `o1` was moved, which produces an `argument.type.incompatible` error, since the type `Moved` is not compatible to the type `ObjWithSetter`. Another way of thinking about this, is to imagine a method call where the first argument is the `this` value, like so: `setF(o1, o1)`. In this example, it becomes obvious that `o1` is moved twice, which breaks linearity.
+The following example attempts to create a circular reference, when an object is referenced from itself. This example produces an error. When a method on an object is called, that object is temporarily considered "moved", and only after the method call, the object is available again. In the example, when the checker encounters `o1.setF`, it marks `o1` as "moved", and then, when checking the arguments, it will find that `o1` was moved, which produces an `argument.type.incompatible` error, since the type `Moved` is not compatible with the type `ObjWithSetter`. Another way of thinking about this, is to imagine a method call where the first argument is the `this` value, like so: `setF(o1, o1)`. In this example, it becomes obvious that `o1` is moved twice, which breaks linearity.
 
 ```java
 // o1 -> o1
@@ -86,7 +84,7 @@ o1.setF(o1);
 o1.finish();
 ```
 
-This next example also creates a circular reference, but with a level of indirection. Notice how `o2` is "moved" to `o1`, which then disallows the next `setF` call.
+This next example also attempts to create a circular reference, but with a level of indirection. The `o2` object is assigned to the field of `o1`, and then there is an attempt to assign `o1` to `o2`. Notice how `o2` is "moved" to `o1`, in the first `setF` call, which then disallows the next `setF` call on `o2`, preventing a circular reference from occurring.
 
 ```java
 // o1 -> o2 -> o1
@@ -97,7 +95,7 @@ o1.setF(o2);
 o2.setF(o1);
 ```
 
-The following example creates a circular reference, like the previous example, but with two levels of indirection. First `o2` is assigned to the field of `o1`, then `o3` is assigned to `o2`, and finnaly, `o1` to `o2`, creating a circular reference. Two errors are reported since after `o2` is "moved" to `o1`, it cannot be used, and after `o3` is moved to `o2`, it cannot be used as well.
+The following example attempts to create a circular reference, like the previous example, but with two levels of indirection. First, `o2` is assigned to the field of `o1`, then `o3` is assigned to `o2`, and finnaly, `o1` to `o2`, creating a circular reference. Two errors are reported since after `o2` is "moved" to `o1`, it cannot be used, and after `o3` is moved to `o2`, it cannot be used as well.
 
 ```java
 // o1 -> o2 -> o3 -> o1
@@ -111,7 +109,7 @@ o2.setF(o3);
 o3.setF(o1);
 ```
 
-The next code example does the same as previously, but the `setF` calls are in different order. `o1` is first assigned to the field of `o3`, then `o3` is assigned to `o2`, and then `o2` to `o1`. In this instance, only one error is reported, when the "cycle" is closed. Notice how `o1` was "moved" to `o3` in the first `setF` call. By doing that, `o1` became unavailable, which means it cannot be used in the last `setF` call.
+The next code example does the same as the previous one, but the `setF` calls are in different order. `o1` is first assigned to the field of `o3`, then `o3` is assigned to `o2`, and then `o2` to `o1`. In this instance, only one error is reported: when the "cycle" is closed. Notice how `o1` was "moved" to `o3` in the first `setF` call. By doing that, `o1` became unavailable, which means it cannot be used in the last `setF` call.
 
 ```java
 // o1 -> o2 -> o3 -> o1
@@ -237,9 +235,9 @@ o1.f = o2;
 
 [Top](#contents)
 
-While it is true that when a field is accessed from "outside", every type is assumed to be possible, so actions are essentially disallowed, if the field is private, the knowledge that the field might be tampered with is unknown. Public fields have all the possible types, because it is assumed that they might be changed at anytime, since they are public. But for private fields, it is assumed that those are completly controlled by the class. Sadly, that assumption can be broken if a static method is declared in the same class as the private field, allowing it to be accessed.
+While it is true that, when a field is accessed from "outside", every type is assumed to be possible, disallowing any actions on it, if the field is private, it is assumed that the class has control over it, and nothing from "outside" will tamper with the field. Sadly, that assumption can be broken if a static method is declared in the same class as the private field, allowing it to be accessed.
 
-In the following example, notice that the field access `w.o` in `privateAccess` reports an error, since we default to all possible types. But inside the `Wrapper` class, namely in the `finish` method, there is no error, because it is assumed that no one else can change the private field.
+In the following example, notice that the field access `w.o` in `privateAccess` reports an error, since we default to all possible types. But inside the `PrivateAccess` class, namely in the `finish` method, there is no error, because it is assumed that no one else can change the private field.
 
 ```
 typestate Obj {
@@ -261,7 +259,7 @@ public class PrivateAccess {
   private Obj o = new Obj();
 
   public void finish() {
-    // TODO issue here, we are not aware that privateAccess() broke our assumptions...
+    // FIXME issue here, we are not aware that privateAccess() broke our assumptions...
     // and the object already finished...
     o.finish();
   }
@@ -276,7 +274,7 @@ public class PrivateAccess {
 }
 ```
 
-An error should be reported for consistency with the way public fields are handled, like in the following example:
+Public fields accessed from "outside" or "inside" the class have all the possible types, because it is assumed that they might be changed at anytime, since they are public. For private fields, it is assumed that those are completly controlled by the class. In the previous example, an error should be reported "inside" the class as well, for consistency with the way public fields are handled, like in the following example:
 
 ```java
 @Typestate("Obj")
