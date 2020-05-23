@@ -1,4 +1,4 @@
-The following examples test if the new implementation of Mungo currently enforces linearity, specially in some corner cases dealing with objects holding references to other objects and potentially producing a circular reference. All these examples are available here: [tests/linearity](https://github.com/jdmota/abcd-mungo/tree/jdmota/tests/linearity).
+The following examples test if the new implementation of Mungo currently enforces linearity. All these examples are available here: [tests/linearity](https://github.com/jdmota/abcd-mungo/tree/jdmota/tests/linearity).
 
 ## Contents:
 
