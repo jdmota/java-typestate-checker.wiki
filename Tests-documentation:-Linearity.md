@@ -1,10 +1,21 @@
-The following examples test if the new implementation of Mungo currently enforces linearity, specially in some corner cases dealing with objects holding references to other objects and potentially producing a circular reference. All these examples are available here: [tests/linearity](https://github.com/jdmota/abcd-mungo/tree/jdmota-v2/tests/linearity).
+The following examples test if the new implementation of Mungo currently enforces linearity, specially in some corner cases dealing with objects holding references to other objects and potentially producing a circular reference. All these examples are available here: [tests/linearity](https://github.com/jdmota/abcd-mungo/tree/jdmota/tests/linearity).
 
-The examples make use of some dummy objects:
+The examples make use of some dummy objects: `ObjWithSetter` and `ObjWithPrivField.`
 
-- `ObjWithSetter`: Objects of this class have a private field `f`, which stores a reference to another `ObjWithSetter` object. To ensure completion, there is a `finish` method which transits the state to `end`. Examples using this object, assign a value to the field using the `setF` method.
+## Contents:
+
+- [Examples with ObjWithSetter](#objwithsetter)
+- [Examples with ObjWithPrivField](#objwithprivfield)
+- [Issue found](#issue-found)
+
+#### ObjWithSetter
+
+[Top](#contents)
+
+The following code examples make use of objects from the class `ObjWithSetter`. Objects of this class have a private field `f`, which stores a reference to another `ObjWithSetter` object. To ensure completion, there is a `finish` method which transits the state to `end`. Examples using this object, assign a value to the field using the `setF` method.
 
 ```java
+@Typestate("ObjWithSetter")
 public class ObjWithSetter {
   private @MungoNullable ObjWithSetter f = null;
 
@@ -18,31 +29,17 @@ public class ObjWithSetter {
 }
 ```
 
-- `ObjWithPrivField`: Objects of this class have a private field `f`, which stores a reference to another `ObjWithPrivField` object. Examples using this object, assign to the field directly, which is possible if the methods which create and use these objects are declared in the `ObjWithPrivField` class itself.
-
-```java
-public class ObjWithPrivField {
-  private @MungoNullable ObjWithPrivField f = null;
-
-  public void finish() {
-    if (f != null) f.finish();
+```
+typestate ObjWithSetter {
+  Start = {
+    void setF(ObjWithSetter): Set,
+    void finish(): end
+  }
+  Set = {
+    void finish(): end
   }
 }
 ```
-
-- `ObjWithPubField`: Objects of this class are similar to instances of `ObjWithPrivField` except the `f` field is public.
-
-```java
-public class ObjWithPubField {
-  public @MungoNullable ObjWithPubField f = null;
-
-  public void finish() {
-    if (f != null) f.finish();
-  }
-}
-```
-
-The following code examples make use of objects from the class `ObjWithSetter`.
 
 The first code example presents the creation of two objects, where the second once is stored in the first. No errors are reported since this respects linearity.
 
@@ -54,7 +51,7 @@ o1.setF(o2);
 o1.finish();
 ```
 
-The following example is similar to the previous one, except there is a third object introduced. The first object will point to the second, and the second to the third. There is one error reported. Since the second object was "moved" to the first one, it cannot be used anymore.
+The following example is similar to the previous one, except a third object is introduced. The first object will point to the second, and the second to the third. There is one error reported. Since the second object was "moved" to the first one, it cannot be used anymore.
 
 ```java
 // o1 -> o2 -> o3
@@ -127,7 +124,32 @@ o2.setF(o3);
 o1.setF(o2);
 ```
 
-The following code examples make use of objects from the class `ObjWithPrivField`.
+####  ObjWithPrivField
+
+[Top](#contents)
+
+The following code examples make use of objects from the class `ObjWithPrivField`. Objects of this class have a private field `f`, which stores a reference to another `ObjWithPrivField` object. They reproduce the same cases presented previously for the objects from the class `ObjWithSetter`, but instead of using a `setF` method, they assign directly to the `f` field. Since the following code is defined in the same class, the private field is visible.
+
+```java
+@Typestate("ObjWithPrivField")
+public class ObjWithPrivField {
+  private @MungoNullable ObjWithPrivField f = null;
+
+  public void finish() {
+    if (f != null) f.finish();
+  }
+}
+```
+
+```
+typestate ObjWithPrivField {
+  Start = {
+    void finish(): end
+  }
+}
+```
+
+In the previous section, errors like `Cannot call setF on moved value` were reported. In this section, the exact same thing happens with errors like `Cannot access f on moved value`. Additionally, errors like `Cannot override because object has not ended its protocol` are reported everytime an assignment to the `f` field is done. This happens because the static analysis does not know what is the state of `f`, so it assumed any is possible, and reports the possibility that the object pointed by the field, had not its protocol reach completion.
 
 ```
 // o1 -> o2
@@ -211,6 +233,69 @@ o2.f = o3;
 o1.f = o2;
 ```
 
-The following code examples make use of objects from the class `ObjWithPubField`.
+#### Issue found
 
-TODO
+[Top](#contents)
+
+While it is true that when a field is accessed from "outside", every type is assumed to be possible, so actions are essentially disallowed, if the field is private, the knowledge that the field might be tampered with is unknown. Public fields have all the possible types, because it is assumed that they might be changed at anytime, since they are public. But for private fields, it is assumed that those are completly controlled by the class. Sadly, that assumption can be broken if a static method is declared in the same class as the private field, allowing it to be accessed.
+
+In the following example, notice that the field access `w.o` in `privateAccess` reports an error, since we default to all possible types. But inside the `Wrapper` class, namely in the `finish` method, there is no error, because it is assumed that no one else can change the private field.
+
+```
+typestate Obj {
+  Start = {
+    void finish(): end
+  }
+}
+```
+
+```java
+@Typestate("Obj")
+public class Obj {
+  public void finish() {}
+}
+
+@Typestate("Obj")
+public class PrivateAccess {
+
+  private Obj o = new Obj();
+
+  public void finish() {
+    // TODO issue here, we are not aware that privateAccess() broke our assumptions...
+    // and the object already finished...
+    o.finish();
+  }
+
+  public static void privateAccess() {
+    PrivateAccess w = new PrivateAccess();
+    // :: error: (Cannot call finish on ended protocol, on moved value)
+    w.o.finish();
+    w.finish();
+  }
+
+}
+```
+
+An error should be reported for consistency with the way public fields are handled, like in the following example:
+
+```java
+@Typestate("Obj")
+public class PublicAccess {
+  
+  // :: error: (Object did not complete its protocol. Type: Obj{Start} | Ended | Moved)
+  public Obj o = new Obj();
+
+  public void finish() {
+    // :: error: (Cannot call finish on ended protocol, on moved value)
+    o.finish();
+  }
+
+  public static void publicAccess() {
+    PublicAccess w = new PublicAccess();
+    // :: error: (Cannot call finish on ended protocol, on moved value)
+    w.o.finish();
+    w.finish();
+  }
+
+}
+```
