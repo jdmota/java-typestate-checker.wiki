@@ -92,6 +92,7 @@
 - [x] Add support for droppable objects ([50f8e5](https://github.com/jdmota/abcd-mungo/commit/50f8e56e913654e66c3fc1ecfe7d8be91e60da11))
 - [x] Rename `@MungoStateAfter` to `@MungoEnsures`. Add `@MungoRequires` for parameter types and use `@MungoState` for return types ([e7e810](https://github.com/jdmota/abcd-mungo/commit/e7e8101c5f45c89f11a5c5e18099b072c688a85d))
 - [ ] Inheritance
+- [ ] AND-States and OR-States?
 - [ ] Relax linearity (access permissions?)
 
 ### Version 3.0
