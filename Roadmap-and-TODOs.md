@@ -120,6 +120,11 @@
 
 - We chose errors for correctness but, in certain situations in production, warnings might be preferable.
 
+### Miscellaneous
+
+- [ ] Improve errors messages
+- [ ] Refactoring and clean up
+
 ### Other features
 
 - [ ] Understand that exceptions and `System.exit(1);` will interrupt execution, and leave objects without completion
