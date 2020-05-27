@@ -18,7 +18,7 @@ typestate OneItemCollection {
   }
   OneItem = {
     Item getItem(): OneItem,
-    void removeItem(): OneItem
+    void removeItem(): NoItem
   }
 }
 ```
