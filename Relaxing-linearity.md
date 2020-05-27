@@ -11,9 +11,20 @@
 
 ### Very minimal example
 
+```
+typestate OneItemCollection {
+  NoItem = {
+    void setItem(Item): OneItem
+  }
+  OneItem = {
+    Item getItem(): OneItem,
+    void removeItem(): OneItem
+  }
+}
+```
+
 ```java
-// Think of this as a collection that stores at most one item
-public class Wrapper {
+public class OneItemCollection {
   private @MungoNullable Item item = null;
   public Item getItem() {
     return this.item;
@@ -21,17 +32,22 @@ public class Wrapper {
   public Item setItem(Item item) {
     this.item = item;
   }
+  public Item removeItem() {
+    Item item = this.item;
+    this.item = null;
+    return item;
+  }
 }
 ```
 
 ```java
-Wrapper w = new Wrapper();
-w.setItem(new Item());
+OneItemCollection c = new OneItemCollection();
+c.setItem(new Item());
 // ...
-Item item = w.getItem();
+Item item = c.getItem();
 item.doSomething(); // Temporary borrow
 // ...
-Item item2 = w.getItem();
+Item item2 = c.getItem();
 item2.doSomethingElse(); // Another temporary borrow
 ```
 
