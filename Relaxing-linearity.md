@@ -82,3 +82,4 @@ Every type information is composed of:
   - This information affects what can be done on the object and when state information gets outdated.
   - If an object is aliased or not.
   - If an object is only referenced within a single-thread context or available between threads.
+  - If an object is only referenced within a synchronous context or asynchronous.
