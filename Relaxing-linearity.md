@@ -54,3 +54,13 @@ item.doSomething(); // Temporary borrow
   - Do something similar to Rust
 - How will the owner perceive the state of the object?
   - The state of the object might change...
+
+### Collection iteration example
+
+```java
+List<Item> list = new LinkedList<>();
+// ... add items ...
+for (Item item : list) {
+  item.doSomething();
+}
+```
