@@ -64,3 +64,21 @@ for (Item item : list) {
   item.doSomething();
 }
 ```
+
+## Access permissions
+
+Inspired on:
+
+> Access permissions systematically capture different patterns of aliasing. A permission tracks (a) how a reference is allowed to read and/or modify the referenced object, (b) how the object might be accessed through other references, and (c) what is currently known about the object’s typestate. *Bierhoff, K., & Aldrich, J. (2007). Modular typestate checking of aliased objects.*
+
+Every type information is composed of:
+- Basic type information (if it is an object with protocol, without protocol, null, primitive value, etc...)
+- Currently known states
+- Permissions on what is possible to be done on the object
+  - Read
+  - Write
+  - Any operation that leaves the object in the same state
+- How the object might be accessed through other references
+  - This information affects what can be done on the object and when state information gets outdated.
+  - If an object is aliased or not.
+  - If an object is only referenced within a single-thread context or available between threads.
