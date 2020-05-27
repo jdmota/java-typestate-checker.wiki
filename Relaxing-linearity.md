@@ -83,5 +83,5 @@ Every type information is composed of:
   - If an object is aliased or not.
   - If an object is only referenced within a single-thread context or available between threads.
     - If an object can be referenced from another thread, it is probably only safe to call `synchronized` methods.
-    - If an object can be referenced from another thread, we cannot make refine the known states after a call, since some other thread might change the object immediately after.
+    - If an object can be referenced from another thread, we cannot refine the known states after a call (except through some type of synchronization), since some other thread might change the object immediately after.
   - If an object is only referenced within a synchronous context or asynchronous.
