@@ -47,8 +47,7 @@ c.setItem(new Item());
 Item item = c.getItem();
 item.doSomething(); // Temporary borrow
 // ...
-Item item2 = c.getItem();
-item2.doSomethingElse(); // Another temporary borrow
+// What is now the type of c.item?
 ```
 
 - How to ensure a borrowed object, is "returned" to its owner?
