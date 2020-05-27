@@ -24,4 +24,6 @@ item2.doSomethingElse(); // Another temporary borrow
 ```
 
 - How to ensure a borrowed object, is "returned" to its owner?
-- How will the owner understand the state of the object?
+  - Do something similar to Rust
+- How will the owner perceive the state of the object?
+  - The state of the object might change...
