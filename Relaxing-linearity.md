@@ -12,6 +12,7 @@
 ### Very minimal example
 
 ```java
+// Think of this as a collection that stores at most one item
 public class Wrapper {
   private @MungoNullable Item item = null;
   public Item getItem() {
