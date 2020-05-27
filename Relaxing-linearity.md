@@ -1,4 +1,15 @@
-## Very minimal example
+## Read-only operations
+
+- Allow read-only operations iff
+    - Operation is available on all methods
+    - Operation is side-effect free
+- What about conflicts in a multi-threaded context?
+    - The operation might be free from side-effects but it might depend on fields which could be changed by another thread.
+    - Force the use of `synchronized`?
+
+## Borrowable concept
+
+### Very minimal example
 
 ```java
 public class Wrapper {
