@@ -12,7 +12,7 @@
 ### Very minimal example
 
 ```
-typestate OneItemCollection {
+typestate OneItemCell {
   NoItem = {
     void setItem(Item): OneItem
   }
@@ -24,7 +24,7 @@ typestate OneItemCollection {
 ```
 
 ```java
-public class OneItemCollection {
+public class OneItemCell {
   private @MungoNullable Item item = null;
   public Item getItem() {
     return this.item;
@@ -41,7 +41,7 @@ public class OneItemCollection {
 ```
 
 ```java
-OneItemCollection c = new OneItemCollection();
+OneItemCell c = new OneItemCell();
 c.setItem(new Item());
 // ...
 Item item = c.getItem();
