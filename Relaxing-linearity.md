@@ -26,7 +26,7 @@ typestate OneItemCell {
 ```java
 public class OneItemCell {
   private @MungoNullable Item item = null;
-  public Item getItem() {
+  public @MungoBorrow(final="state3") Item getItem() {
     return this.item;
   }
   public Item setItem(Item item) {
@@ -45,9 +45,10 @@ OneItemCell c = new OneItemCell();
 c.setItem(new Item());
 // ...
 Item item = c.getItem(); // Temporary borrow
+// c becomes "frozen"
 item.doSomething();
 // ...
-// What is now the type of c.item? What can we do with c?
+// item should be left in the "state3" state
 ```
 
 - How to ensure a borrowed object, is "returned" to its owner?
