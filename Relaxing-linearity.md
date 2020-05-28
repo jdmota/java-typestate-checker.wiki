@@ -44,10 +44,10 @@ public class OneItemCell {
 OneItemCell c = new OneItemCell();
 c.setItem(new Item());
 // ...
-Item item = c.getItem();
-item.doSomething(); // Temporary borrow
+Item item = c.getItem(); // Temporary borrow
+item.doSomething();
 // ...
-// What is now the type of c.item?
+// What is now the type of c.item? What can we do with c?
 ```
 
 - How to ensure a borrowed object, is "returned" to its owner?
