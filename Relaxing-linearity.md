@@ -92,4 +92,4 @@ Every type information is composed of:
 | Basic type information | Controls compatibility between data types |
 | Currently known states | Informs the possible states in the present |
 | Permissions | Limits what is safe to be done |
-| How the object might be accessed through other references | Informs what kind of assumptions can be done |
+| How the object might be accessed through other references | Informs what kind of assumptions can be made |
