@@ -1,23 +1,25 @@
+### Mini language
+
 **Variables**
 
-```
+```js
 let x = ...;
 x = ...;
 ```
 
 **Objects**
 
-```
+```js
 let y = object {
-  field1: ...;
-  field2: ...;
+  field1: ...,
+  field2: ...,
 };
 ```
 
 **Functions**
 
-```
-let fun1 = fun (obj, val) {
+```js
+let fun1 = fun(obj, val) {
   obj.field1 = val;
 };
 
@@ -26,17 +28,73 @@ let fun1 = fun (obj, val) {
 
 **Functions that refer to variables in outside closure**
 
-```
+```js
 let y = ...;
-let fun2 = fun (val) {
+let fun2 = fun(val) {
   y.field2 = val;
 };
 
 // The same as
 
 let y = ...;
-let fun2 = fun (y, val) {
+let fun2 = fun(y, val) {
   y.field2 = val;
 }(y);
 // This function will hold to "y" until it uses it
+```
+
+### Example
+
+```
+typestate Cell {
+  NoItem = {
+    void setItem(Item): OneItem
+  }
+  OneItem = {
+    Item getItem(): OneItem,
+    void removeItem(): NoItem
+  }
+}
+```
+
+```js
+let getItem = fun(cell) {
+  // pre: cell.item != null && access(cell.item, 1)
+  return cell.item;
+  // post: access(cell.item, 0) && access(ret, 1) && ret == cell.item
+};
+
+let setItem = fun(cell, item) {
+  // pre: cell.item == null && access(item, 1)
+  cell.item = item;
+  // post: access(item, 0) && access(cell.item, 1) && cell.item == item
+};
+
+let cell = object {
+  item: null,
+};
+
+// assert: cell.item == null
+setItem(cell, object {...});
+// assert: access(cell.item, 1) && cell.item != null
+
+// ...
+
+let item = getItem(cell); // Temporary borrow
+
+// assert: access(cell.item, 0) && access(item, 1) && item == cell.item
+
+doSomething(item);
+
+// ...
+
+// Here we need full permission again
+// Since at the moment cell.item has 0 access, we check its alias, and "steal" their access fractions
+
+// access(cell.item, 0) && access(item, 1) && item == cell.item
+// becomes:
+// access(cell.item, 1) && access(item, 0) && item == cell.item
+
+// pre: cell.item != null && access(cell.item, 1)
+let item2 = getItem(cell);
 ```
