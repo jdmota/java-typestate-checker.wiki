@@ -43,7 +43,7 @@ let fun2 = fun(y, val) {
 // This function will hold to "y" until it uses it
 ```
 
-### Example
+### Example 1
 
 ```
 typestate Cell {
@@ -97,4 +97,30 @@ doSomething(item);
 
 // pre: cell.item != null && access(cell.item, 1)
 let item2 = getItem(cell);
+```
+
+### Example 2
+
+```js
+let cell = object {
+  field1: newItem(),
+  field2: newItem(),
+};
+
+let client1 = fun(cell) {
+  // pre: access(cell.field1, 1)
+  cell.field1.doSomething();
+  // post: access(cell.field1, 1)
+};
+
+let client2 = fun(cell) {
+  // pre: access(cell.field2, 1)
+  cell.field2.doSomething();
+  // post: access(cell.field2, 1)
+};
+
+// assert: access(cell, 1) && access(cell.field1, 1) && access(cell.field2, 1)
+
+client1(cell);
+client2(cell);
 ```
