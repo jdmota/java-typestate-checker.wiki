@@ -89,7 +89,7 @@ doSomething(item);
 // ...
 
 // Here we need full permission again
-// Since at the moment cell.item has 0 access, we check its aliases, and "steal" their access fractions
+// Since at the moment cell.item has 0 access, we check its aliases, and transfer their access fractions
 
 // access(cell.item, 0) && access(item, 1) && item == cell.item
 // becomes:
