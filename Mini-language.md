@@ -109,18 +109,28 @@ let cell = object {
 
 let client1 = fun(cell) {
   // pre: access(cell.field1, 1)
-  cell.field1.doSomething();
-  // post: access(cell.field1, 1)
+  return fun() {
+    // pre: access(cell.field1, 1)
+    cell.field1.doSomething();
+    // post: access(cell.field1, 0)
+  };
+  // post: access(cell.field1, 0)
 };
 
 let client2 = fun(cell) {
   // pre: access(cell.field2, 1)
-  cell.field2.doSomething();
-  // post: access(cell.field2, 1)
+  return fun() {
+    // pre: access(cell.field2, 1)
+    cell.field1.doSomething();
+    // post: access(cell.field2, 0)
+  };
+  // post: access(cell.field2, 0)
 };
 
-// assert: access(cell, 1) && access(cell.field1, 1) && access(cell.field2, 1)
+// assert: access(cell.field1, 1) && access(cell.field2, 1)
 
-client1(cell);
-client2(cell);
+let run1 = client1(cell);
+let run2 = client2(cell);
+
+// assert: access(cell.field1, 0) && access(cell.field2, 0)
 ```
