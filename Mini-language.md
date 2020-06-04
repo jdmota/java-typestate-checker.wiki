@@ -47,7 +47,7 @@ let fun2 = fun(y, val) {
 
 - `access(x, k)`: indicates that in that code location, local variable `x` has access to the object referred by it, with fraction `k`.
 - `access(y.x, k)`: indicates that in that code location, the field `x` in object `y` has access to the object referred by it, with fraction `k`.
-- `access(y\`x, k)`: indicates that in that code location, we have access to the field `x` in object `y`, by fraction `k`. This controls if the field can be overwritten making it refer to a different object. 
+- `access(y::x, k)`: indicates that in that code location, we have access to the field `x` in object `y`, by fraction `k`. This controls if the field can be overwritten making it refer to a different object. 
 
 ### Example 1
 
