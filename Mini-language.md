@@ -53,7 +53,9 @@ let fun2 = fun(y, val) {
 **Rules**
 
 ```
-{acc(::x, 1) && acc(x, k1) && acc(y, k2)} x := y {acc(::x, 1) && acc(x, k2) && acc(y, 0) && acc(old(x), k1) && x == y}
+{access[::x -> 1; x -> k1; y -> k2]}
+x := y
+{access[::x -> 1; x -> k2; y -> 0; old(x) -> k1] && x == y}
 ``` 
 
 ### Example 1
