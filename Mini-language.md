@@ -48,7 +48,13 @@ let fun2 = fun(y, val) {
 - `access(x, k)`: indicates that in that code location, local variable `x` has access to the object referred by it, with fraction `k`.
 - `access(::x, k)`: indicates that in that code location, we have access to local variable `x`, with fraction `k`. This controls if the local variable can be overwritten making it refer to a different object. 
 - `access(y.x, k)`: indicates that in that code location, the field `x` in object `y` has access to the object referred by it, with fraction `k`.
-- `access(y::x, k)`: indicates that in that code location, we have access to the field `x` itself in object `y`, with fraction `k`. This controls if the field can be overwritten making it refer to a different object. 
+- `access(y::x, k)`: indicates that in that code location, we have access to the field `x` itself in object `y`, with fraction `k`. This controls if the field can be overwritten making it refer to a different object.
+
+**Rules**
+
+```
+{acc(::x, 1) && acc(x, k1) && acc(y, k2)} x := y {acc(::x, 1) && acc(x, k2) && acc(y, 0) && acc(old(x), k1) && x == y}
+``` 
 
 ### Example 1
 
