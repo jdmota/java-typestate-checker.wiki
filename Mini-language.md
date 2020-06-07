@@ -148,4 +148,39 @@ let run1 = client1(cell);
 let run2 = client2(cell);
 
 // assert: access(cell.field1, 0) && access(cell.field2, 0)
+
+run1();
+
+// assert: access(cell.field1, 1) && access(cell.field2, 0)
+
+run2();
+
+// assert: access(cell.field1, 1) && access(cell.field2, 1)
+```
+
+### Example 3
+
+```js
+let cell = object {
+  field1: newItem(),
+  field2: newItem(),
+};
+
+let client1 = fun(cell) {
+  // pre: access(cell.field1, 1)
+  return fun() {
+    // pre: access(cell.field1, 1)
+    cell.field1.doSomething();
+    // post: access(cell.field1, 0)
+  };
+  // post: access(cell.field1, 0)
+};
+
+// assert: access(cell.field1, 1) && access(cell.field2, 1)
+
+let run1 = client1(cell);
+
+// assert: access(cell.field1, 0) && access(cell.field2, 1)
+
+let run2 = client1(cell); // Should fail, we cannot meet pre-condition access(cell.field1, 1)
 ```
