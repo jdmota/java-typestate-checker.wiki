@@ -52,6 +52,13 @@ let fun2 = fun(y, val) {
 
 ### Rules
 
+**New object**
+
+```
+x := object {...}
+{access[x -> 1]}
+```
+
 **Assignment**
 
 ```
@@ -70,6 +77,14 @@ x.mutableOperation();
 ```
 {access[x -> k] && k > 0}
 x.readOnlyOperation();
+```
+
+**Fraction transfer**
+
+```
+access[x -> k1, y -> k2] && x == y && k3 + k4 = k1 + k2
+--------------------------------------------------------
+access[x -> k3, y -> k4] && x == y
 ```
 
 ### Example 1
