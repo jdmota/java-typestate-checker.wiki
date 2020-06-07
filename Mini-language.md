@@ -87,6 +87,8 @@ access[x -> k1, y -> k2] && x == y && k3 + k4 = k1 + k2
 access[x -> k3, y -> k4] && x == y
 ```
 
+This is like the split and join rules, in the access permissions proposed by Bierhoff and Aldrich (2007), to allow substituting a set of linear resources with equivalent ones.
+
 ### Example 1
 
 ```
