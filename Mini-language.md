@@ -87,7 +87,9 @@ access[x -> k1, y -> k2] && x == y && k3 + k4 = k1 + k2
 access[x -> k3, y -> k4] && x == y
 ```
 
-This is like the split and join rules, in the access permissions proposed by Bierhoff and Aldrich (2007), to allow substituting a set of linear resources with equivalent ones.
+This is like the split and join rules, in the access permissions proposed by Bierhoff and Aldrich (2007), to allow substituting a set of linear resources with equivalent ones. Although I do not know if they have defined split/join rules for two references that point to the same object.
+
+This is also like the `alias(x = y)` operation in "Consort: Context-and flow-sensitive ownership refinement types for imperative programs" that allows to "redistribute ownerships". Ideally, the "redistribution" will be automatic if we would that two references are aliases.
 
 ### Example 1
 
