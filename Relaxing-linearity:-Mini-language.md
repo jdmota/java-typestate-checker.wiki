@@ -91,6 +91,11 @@ This is like the split and join rules, in the access permissions proposed by Bie
 
 This is also like the `alias(x = y)` operation in "Consort: Context-and flow-sensitive ownership refinement types for imperative programs" that allows to "redistribute ownerships". Ideally, the "redistribution" will be automatic if we would that two references are aliases.
 
+### Open questions
+
+- Keep track of information about fields always ou introduce "pack/unpack" concept from "Bierhoff and Aldrich (2007)"?
+- How the access permissions on fields relates to the state of the object?
+
 ### Example 1
 
 ```
