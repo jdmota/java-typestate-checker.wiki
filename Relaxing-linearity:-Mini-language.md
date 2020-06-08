@@ -93,11 +93,15 @@ This is also like the `alias(x = y)` operation in "Consort: Context-and flow-sen
 
 ### Open questions
 
-- Keep track of information about fields always ou introduce "pack/unpack" concept from "Bierhoff and Aldrich (2007)"?
+- Keep track of information about fields always ou introduce "pack/unpack" concept?
+  - See "Modular Typestate Checking of Aliased Objects"
+  - See "A Type System for Borrowing Permissions"
 - How the access permissions on fields relates to the state of the object?
 - How to avoid use of fractions? Do something like Chalice?
 
 ### Example 1
+
+This example is similar to example a) of Figure 2 in "A Type System for Borrowing Permissions".
 
 ```
 typestate Cell {
