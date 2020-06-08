@@ -67,6 +67,10 @@ x := y
 {access[::x -> 1; x -> k2; y -> 0; old(x) -> k1] && x == y}
 ```
 
+Similiar to what is done in "A Type System for Borrowing Permissions". In section "Aliasing Fields / Consistent permission restore" it reads:
+
+> [...] where x.f1 is unpacked and its permission read into y, an identifier i is associated with x.f1 and with y. Then in line 5, when x.f1 isunpacked again, x.f1 gets a fresh identifier i'. In line 6, when y goes out of scope, its identifier i does not match the identifier i' of the source location x.f1, so permission is not restored from y into the location. Thus the identifier mechanism approximates object identity at runtime; the approximation is conservative because each assignment is assumed to assign a different object reference, even if the same one is actually assigned twice.
+
 **Use**
 
 ```
@@ -87,9 +91,9 @@ access[x -> k1, y -> k2] && x == y && k3 + k4 = k1 + k2
 access[x -> k3, y -> k4] && x == y
 ```
 
-This is like the split and join rules, in the access permissions proposed by Bierhoff and Aldrich (2007), to allow substituting a set of linear resources with equivalent ones. Although I do not know if they have defined split/join rules for two references that point to the same object.
+This is like the split and join rules, in the access permissions proposed in "Modular Typestate Checking of Aliased Objects", to allow substituting a set of linear resources with equivalent ones. Although I do not know if they have defined split/join rules for two references that point to the same object.
 
-This is also like the `alias(x = y)` operation in "Consort: Context-and flow-sensitive ownership refinement types for imperative programs" that allows to "redistribute ownerships". Ideally, the "redistribution" will be automatic if we would that two references are aliases.
+This is also like the `alias(x = y)` operation in "Consort: Context-and flow-sensitive ownership refinement types for imperative programs" that allows to "redistribute ownerships". Ideally, the "redistribution" will be automatic if we know that two references are aliases.
 
 ### Open questions
 
