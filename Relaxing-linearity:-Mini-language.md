@@ -62,9 +62,9 @@ x := object {...}
 **Assignment**
 
 ```
-{access[::x -> 1; x -> k1; y -> k2]}
+{access[::x -> 1; ::y -> k1; x -> k2; y -> k3] && k1 > 0}
 x := y
-{access[::x -> 1; x -> k2; y -> 0; old(x) -> k1] && x == y}
+{access[::x -> 1; ::y -> k1; x -> k3; y -> 0; old(x) -> k2] && x == y}
 ```
 
 Similiar to what is done in "A Type System for Borrowing Permissions". In section "Aliasing Fields / Consistent permission restore" it reads:
