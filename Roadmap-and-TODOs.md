@@ -130,6 +130,7 @@
 - [ ] Understand that exceptions and `System.exit(1);` will interrupt execution, and leave objects without completion
 - [ ] Support state change depending on exceptions
 - [ ] Inheritance? Protocols in interfaces?
+    - Deal with multiple inheritance (since classes can implement more than one interface)
     - What if a class has a protocol, and implements an interface with a protocol as well?
     - Test if a protocol is a subtype of other protocol? How so?
     - What happens if we cast an object with protocol to `Object`? How to ensure its completeness? And casting back to its original class?
