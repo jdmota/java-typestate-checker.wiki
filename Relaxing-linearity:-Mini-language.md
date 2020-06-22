@@ -120,45 +120,35 @@ typestate Cell {
 ```
 
 ```js
+let doSomething = fun(cell) {
+  // pre: acc(cell, 1)
+  // post: acc(cell, 1)
+};
+
 let getItem = fun(cell) {
-  // pre: cell.item != null && access(cell.item, 1)
+  // pre: acc(cell.item, 1) && cell.item != null
   return cell.item;
-  // post: access(cell.item, 0) && access(ret, 1) && ret == cell.item
+  // post: acc(cell.item, 0) && acc(ret, 1) && ret == cell.item
 };
 
 let setItem = fun(cell, item) {
-  // pre: cell.item == null && access(item, 1)
+  // pre: acc(cell, 1) && acc(item, 1) && cell.item == null
   cell.item = item;
-  // post: access(item, 0) && access(cell.item, 1) && cell.item == item
+  // post: acc(cell, 1) && acc(item, 0) && cell.item == item
 };
 
 let cell = object {
   item: null,
 };
 
-// assert: cell.item == null
+// assert: acc(cell, 1) && cell.item == null
 setItem(cell, object {...});
-// assert: access(cell.item, 1) && cell.item != null
-
-// ...
-
-let item = getItem(cell); // Temporary borrow
-
-// assert: access(cell.item, 0) && access(item, 1) && item == cell.item
-
-doSomething(item);
-
-// ...
-
-// Here we need full permission again
-// Since at the moment cell.item has 0 access, we check its aliases, and transfer their access fractions
-
-// access(cell.item, 0) && access(item, 1) && item == cell.item
-// becomes:
-// access(cell.item, 1) && access(item, 0) && item == cell.item
-
-// pre: cell.item != null && access(cell.item, 1)
-let item2 = getItem(cell);
+// assert: acc(cell, 1) && acc(cell.item, 1) && cell.item != null
+let item = getItem(cell);
+// assert: acc(cell, 1) && acc(cell.item, 0) && acc(item, 1) && item == cell.item
+// assert: acc(cell, 1) && acc(cell.item, 1) && acc(item, 0) && item == cell.item
+// assert: acc(cell, 1) && acc(item, 0) && item == cell.item
+doSomething(cell);
 ```
 
 ### Example 2
