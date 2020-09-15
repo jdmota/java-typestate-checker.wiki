@@ -73,7 +73,7 @@
   - Private fields may be accessed from "outside" in a method defined in the same class, breaking our assumptions
 - How Rust handles similar examples: [playground example](https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=ec6688ff3bb3853e2af14d5afe21b28e)
 
-### Version 2.0
+### Version 1.1
 
 - [x] Fix corner cases from version 1.0
     - [x] Improve analysis of classes without protocol ([ace740](https://github.com/jdmota/abcd-mungo/commit/ace740b69577bff1f237fbf101e12947ef3a7698))
@@ -91,12 +91,14 @@
 - [x] Add support for stub files ([38a3ed](https://github.com/jdmota/abcd-mungo/commit/38a3edc751575de7b320b0192f8f406cb2f93131))
 - [x] Add support for droppable objects ([50f8e5](https://github.com/jdmota/abcd-mungo/commit/50f8e56e913654e66c3fc1ecfe7d8be91e60da11))
 - [x] Rename `@MungoStateAfter` to `@MungoEnsures`. Add `@MungoRequires` for parameter types and use `@MungoState` for return types ([e7e810](https://github.com/jdmota/abcd-mungo/commit/e7e8101c5f45c89f11a5c5e18099b072c688a85d))
-- [ ] Inheritance
-- [ ] AND-States and OR-States?
-- [ ] Relax linearity (access permissions?)
+
+### Version 2.0
+
+- [ ] Relax linearity (access permissions)
 
 ### Version 3.0
 
+- [ ] Inheritance
 - [ ] Generics support
 - [ ] Collections support
 
@@ -129,6 +131,7 @@
 
 - [ ] Understand that exceptions and `System.exit(1);` will interrupt execution, and leave objects without completion
 - [ ] Support state change depending on exceptions
+- [ ] AND-States and OR-States?
 - [ ] Inheritance? Protocols in interfaces?
     - Deal with multiple inheritance (since classes can implement more than one interface)
     - What if a class has a protocol, and implements an interface with a protocol as well?
