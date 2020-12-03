@@ -1,3 +1,15 @@
+# TODO
+
+- Make more examples for testing the language of assertions
+- Fix regressions (see `examples` folder)
+- Objects with no protocol may store objects with protocol, which means that they should also be used in a linear way
+- Assignments on parameters with @Ensures should not be allowed
+- When invalidating, assign Unknown
+- Review all TODO comments in the code
+- Refactor the code and bring the two versions together
+
+# Old notes
+
 ## Roadmap
 
 - Version 1.0
