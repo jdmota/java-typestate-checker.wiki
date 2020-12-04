@@ -1,2 +1,2 @@
-- `1.1`: https://github.com/jdmota/java-typestate-checker/commit/1c3a0d67a5b8381ccb7f5c042ed05ab4bb57b4a5
-- `1.0`: https://github.com/jdmota/java-typestate-checker/commit/1831edbb434078e5cb9d6871751a1acb33834eda
+- `1.1`: [1c3a0d](https://github.com/jdmota/java-typestate-checker/commit/1c3a0d67a5b8381ccb7f5c042ed05ab4bb57b4a5)
+- `1.0`: [1831ed](https://github.com/jdmota/java-typestate-checker/commit/1831edbb434078e5cb9d6871751a1acb33834eda)
