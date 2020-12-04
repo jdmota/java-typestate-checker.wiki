@@ -25,3 +25,10 @@ Every type information is composed of:
 | Currently known states | Informs the possible states in the present |
 | Permissions | Limits what is safe to be done |
 | How the object might be accessed through other references | Informs what kind of assumptions can be made |
+
+## Idea
+
+- `access(x.0, k)`: indicates that in that context, local variable `x` has access to the object referred by it, with fraction `k`.
+- `access(x, k)`: indicates that in that context, we have access to local variable `x`, with fraction `k`. This controls if the local variable can be overwritten making it refer to a different object. 
+- `access(y.x.0, k)`: indicates that in that context, the field `x` in object `y` has access to the object referred by it, with fraction `k`.
+- `access(y.x, k)`: indicates that in that context, we have access to the field `x` itself in object `y`, with fraction `k`. This controls if the field can be overwritten making it refer to a different object.
