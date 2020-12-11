@@ -1,7 +1,7 @@
 # TODO
 
 - Make more examples for testing the language of assertions
-- Fix regressions (see `examples` folder)
+- Inference algorithm should take into account transitions depending on return values of calls
 - Objects with no protocol may store objects with protocol, which means that they should also be used in a linear way
 - Assignments on parameters with @Ensures should not be allowed
 - When invalidating, assign Unknown
