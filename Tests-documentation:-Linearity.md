@@ -1,4 +1,6 @@
-The following examples test if the new implementation of Mungo currently enforces linearity. All these examples are available here: [tests/linearity](https://github.com/jdmota/abcd-mungo/tree/jdmota/tests/linearity).
+**_This page might be outdated_**
+
+The following examples test if the tool currently enforces linearity. All these examples are available here: [tests/linearity](https://github.com/jdmota/abcd-mungo/tree/jdmota/tests/linearity).
 
 ## Contents:
 
@@ -270,6 +272,8 @@ o1.f = o2;
 ```
 
 #### Issue found
+
+**_Fixed_**
 
 [Top](#contents)
 
