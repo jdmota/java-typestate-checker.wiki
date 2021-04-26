@@ -1,4 +1,5 @@
-- `master`: Refactoring and fixes...
+- `master`: Subtyping
+- `2.1`: Refactoring and fixes - [28a0ac](https://github.com/jdmota/java-typestate-checker/commit/28a0acc90e5e3352ec20f8bbd71ab24383976a1e)
 - `2.0`: Second version (language of assertions and inference algorithm) - [f091c5](https://github.com/jdmota/java-typestate-checker/commit/f091c5fe4f53ad85b2a6f763e185f186cb975137)
 - `1.1`: Refactoring and fixes - [1c3a0d](https://github.com/jdmota/java-typestate-checker/commit/1c3a0d67a5b8381ccb7f5c042ed05ab4bb57b4a5)
 - `1.0`: First version (linear mode) - [1831ed](https://github.com/jdmota/java-typestate-checker/commit/1831edbb434078e5cb9d6871751a1acb33834eda)
