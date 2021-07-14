@@ -1,1 +1,1 @@
-Welcome to the abcd-mungo wiki!
+Welcome to the java-typestate-checker wiki!
