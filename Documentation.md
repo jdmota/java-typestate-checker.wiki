@@ -4,17 +4,16 @@
 
 - [Protocols](#protocols)
 - [@Typestate annotation](#typestate-annotation)
-- [Linearity and anytime methods](#linearity-and-anytime-methods)
-- [@Requires annotation](#requires-annotation)
-- [@State annotation](#state-annotation)
 - [Nullness checking](#nullness-checking)
+- [Linearity](#linearity)
+- [@Requires annotation](#requires-annotation)
+- [@Ensures annotation](#ensures-annotation)
 - [Protocol completion](#protocol-completion)
 - [Droppable states](#droppable-states)
 - [Subtyping](#subtyping)
 - [Casts](#casts)
 - [Protocols for third-party libraries](#protocols-for-third-party-libraries)
 - [Non-linear mode](#non-linear-mode)
-<!-- [@Ensures annotation](#ensures-annotation) -->
 
 ## Protocols
 
@@ -47,9 +46,9 @@ Following that, the keyword *typestate* must be used, followed by the name of th
 
 For each state, a set of methods which are allowed on that state may be declared. Each method in the protocol is composed by a return type, a list between parentheses of the types of the parameters separated by commas, and the state to which the method transits to in that given state. The destination state may be a name of another declared state, an anonymous state (i.e. a state declaration starting and ending with curly brackets), or a decision state. Each decision state is composed of pairs. For each pair, the first component is the name of a value from an enumeration or a boolean literal, depending on if the method returns an enumeration or a boolean value. The second component indicates to which state the method transits to depending on the return value of the method call, which may be the name of a state or an anonymous state.
 
-Additionally, each state may optionally include a *droppable* transition. This is a special transition that happens implicitly when an object is no longer used, which moves the object's state to the final state. This feature will be further explained later.
+Additionally, each state may optionally include a *droppable* transition. This is a special transition that happens implicitly when an object is no longer used, which moves the object’s state to the final state. This feature will be further explained later.
 
-```java
+```
 typestate Iterator {
   HasNext = {
     boolean hasNext(): <true: Next, false: end>
@@ -65,7 +64,7 @@ In this example is presented a protocol for a Java iterator. This protocol has t
 
 ## @Typestate annotation
 
-To associate a protocol with a Java class, the `@Typestate` annotation should be placed on top of the class declaration. The annotation accepts one string argument which is the path, relative to the class file, to the protocol file. The `.protocol` extension may be omitted.
+To associate a protocol with a Java class, the *@Typestate* annotation should be placed on top of the class declaration. The annotation accepts one string argument which is the path, relative to the class file, to the protocol file. The `.protocol` extension may be omitted.
 
 ```java
 @Typestate("Iterator.protocol")
@@ -86,61 +85,18 @@ while (it.hasNext()) {
 }
 ```
 
-## Linearity and anytime methods
-
-By default, the tool ensures that objects with protocol are used linearly, this implies that there is only one reference that can be used to call methods on an object to change its state. If some methods are declared as "anytime methods", with the `@Anytime` annotation, then these can be called even in aliased references. But to preserve soundness, these "anytime methods" cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
-
-By default, the methods of a class without protocol are all considered “anytime methods” even if no `@Anytime` annotation is present on them. To counter this, one can use the `@NotAnytime` annotation. If a class has no protocol and a method is not "anytime", then in general that method can never be called. This is useful if one wants to extend this class and make this method part of the protocol of the subclass. Note that "anytime methods" remain "anytime methods" in subclasses. Subtyping is further explained later.
-
-## @Requires annotation
-
-This annotation may be used in the parameters of method declarations to indicate in which states the object pointed by the parameter is expected to be in. If this annotation is not used, the type-checker assumes that the parameter receives an aliased reference (thus, only "anytime methods" may be called). The annotation expects a string argument or an array
-of strings with the names of the required states.
-
-```java
-void readFile(@Requires("Open") File file) {
-  file.read();
-  file.close();
-}
-```
-
-<!--## @Ensures annotation
-
-This annotation may be used in the parameters of method declarations to indicate in which states the object pointed by the parameter is left in after the method call. The annotation expects a string argument or an array of strings with the names of the states. If one uses the `@Requires` annotation without the `@Ensures` annotation in a parameter, then that method either needs to complete the protocol or pass that responsibility on. Parameters that use the `@Ensures` annotation need to be **final**.
-
-```java
-void readFile(@Requires("Open") @Ensures("Read") final File file) {
-  file.read();
-}
-```-->
-
-## @State annotation
-
-This annotation may be used in the return types of method declarations. It is similar to the `@Ensures` annotation in that it indicates the states in which an object is in after the method call but instead of referring to an object passed in a parameter, it refers to the object returned by the method. If this annotation is not used, the type-checker assumes that the returned reference is aliased. The annotation expects a string argument or an array of strings with the names of states.
-
-```java
-@State("Open") File newFile() {
-  File file = new File();
-  file.open();
-  return file;
-} 
-```
-
-```java
-@State("Open") File newFile(@Requires("Init") File file) {
-  file.open();
-  return file;
-} 
-```
-
 ## Nullness checking
 
-Null pointer errors are very common in Java. Because of this, it is crucial for the typechecker to be able to detect these errors before runtime. For every object type used in a program, the type-checker assumes the type is not nullable (contrary to the default type system of Java). If one desires that a type be nullable, one can use the `@Nullable` annotation. The annotation may be used before any type, in variable declarations, in field declarations, in parameter declarations and in return types of methods. Nevertheless, the `@Nullable` annotation is not necessary in variable declarations nor in field declarations, assuming the field is initialized in the constructor and assuming it remains non-null.
+Null pointer errors are very common in Java. Because of this, it is crucial for the typechecker to be able to detect these errors before runtime. For every object type used in a program, the type-checker assumes the type is not nullable (contrary to the default type system of Java). If one desires that a type be nullable, one can use the @Nullable annotation. This design choice follows what other tools do (like the [Nullness Checker](https://checkerframework.org/manual/#nullness-checker)) and we believe it reduces the amount of errors and annotations that would need to be added for current code to be accepted.
 
-The type-checker then ensures that no operations that could raise a null pointer error are performed. Additionally, the type-checker is able to refine the type of nullable values when a comparison with `null` is made in if statements or in the conditions of loops.
+The annotation may be used before any type, in variable declarations, in field declarations, in parameter declarations and in return types of methods. Nevertheless, the @Nullable annotation is not necessary in variable declarations nor in field declarations, assuming the field is immediately initialized in the constructor and assuming it remains non-null.
+
+The type-checker then ensures that no operations that could raise a null pointer error are performed. The only exception is that we cannot check code from external libraries, just the code of your project. To avoid potential null-pointer errors from occurring when working with libraries, we assume that methods from those libraries may return `null`.
+
+Additionally, the type-checker is able to refine the type of nullable values when a comparison with `null` is made in if statements or in the conditions of loops.
 
 ```java
-@Nullable @State("Open") File tryOpening() {
+@Nullable @Ensures("Open") File tryOpening() {
   File file = new File();
   return file.open() ? file : null;
 }
@@ -160,11 +116,49 @@ void main2() {
 }
 ```
 
+## Linearity
+
+By default, the tool ensures that objects with protocol are used linearly, this implies that there is only one reference that can be used to call methods on an object to change its state.
+
+By default, methods of a class without protocol are always available to be called. But to preserve soundness with regards to linearity, these methods cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
+
+On a shared (i.e. aliased) reference, only these kinds of methods (i.e. methods that are always available since they were inherited from a class without protocol), may be called.
+
+## @Requires annotation
+
+This annotation may be used in the parameters of method declarations to indicate in which states the object pointed by the parameter is expected to be in. If this annotation is not used, the type-checker assumes that the parameter receives an aliased reference. The annotation expects a string argument or an array of strings with the names of the required states.
+
+```java
+void readFile(@Requires("Open") File file) {
+  file.read();
+  file.close();
+}
+```
+
+## @Ensures annotation
+
+This annotation may be used in the return types of method declarations. It indicates the states in which a returned object is after the method call. If this annotation is not used, the type-checker assumes that the returned reference is aliased. The annotation expects a string argument or an array of strings with the names of states.
+
+```java
+@Ensures("Open") File newFile() {
+  File file = new File();
+  file.open();
+  return file;
+} 
+```
+
+```java
+@Ensures("Open") File newFile(@Requires("Init") File file) {
+  file.open();
+  return file;
+} 
+```
+
 ## Protocol completion
 
 When working with objects whose use is expected to follow a protocol, it is important not only to ensure that method calls are performed in valid sequences, but that objects are used to completion (i.e. until they reach the final state). This ensures that the implementation is correct by preventing method calls from being forgotten and by freeing resources that are no longer necessary. For example, this can be used to ensure that the close method on a socket is called after the socket is no longer in use.
 
-```java
+```
 typestate Socket {
   NotConnected = {
     void connect(): Connected
@@ -191,9 +185,9 @@ s.close(); // OK
 
 ## Droppable states
 
-There are cases where protocol completion is not strictly necessary. To support this kind of scenario, protocol specifications support a special kind of transition. This transition represents the *dropping* of an object and transits it to the *end* state. It happens implicitly when an object is no longer used. This is similar to how the *drop* method is automatically called in Rust when an object goes out of scope. One key feature of this special transition is that it does not need to be defined in all states. This allows one to indicate in which states the object may be *dropped*. States that do not include this transition are states where the object cannot be *dropped*.
+There are cases where we do not need to explicitly end the protocol of an object. To support this kind of scenario, protocol specifications support a special kind of transition. This transition represents the *dropping* of an object and transits it to the *end* state. It happens implicitly when an object is no longer used. This is similar to how the *drop* method is automatically called in Rust when an object goes out of scope. One key feature of this special transition is that it does not need to be defined in all states. This allows one to indicate in which states the object may be *dropped*. States that do not include this transition are states where the object cannot be *dropped*.
 
-```java
+```
 typestate Iterator {
   HasNext = {
     boolean hasNext(): <true: Next, false: end>,
@@ -213,17 +207,19 @@ In this example is defined a protocol for an iterator which may be *dropped* in 
 
 The tool also has support for subtyping. This means that you may have a class with a protocol that extends another class with another protocol and the tool will ensure that the first protocol is a subtype of the second protocol.
 
-One can also create a class with protocol that extends a class without protocol. In the class without protocol, all the methods are "anytime" by default and need to remain "anytime methods" in the subclass. Then in the subclass, one can add new methods and restrict their use by only allowing them in certain states.
+One can also create a class with protocol that extends a class without protocol. In the class without protocol, all the methods are available to be called and need to remain so in the subclass, which means that they cannot be mentioned in the protocol of the subclass.
 
 If a class extends another class with protocol, but does not include a `@Typestate` annotation, the subclass assumes by default the same protocol of its superclass.
 
+You may look at some [examples here](https://github.com/jdmota/java-typestate-checker/tree/master/examples/LivingBeingExample).
+
 ## Casts
 
-With support for subtyping, casts need to be handled. In Java, up and down-casts may occur explicitly and up-casts may occur implicitly when assigning to local variables or fields, passing objects to parameters or returning objects. Up and down casting are only allowed between initial or `end` states, otherwise JATYC will not compile your programs.
+With support for subtyping, casts need to be handled. In Java, up and down-casts may occur explicitly and up-casts may occur implicitly when assigning to local variables or fields, passing objects to parameters or returning objects. Up and down casting are only allowed between initial or `end` states, otherwise JATYC will not compile your programs. This is due to the fact that currently there is no way to create a 1-to-1 mapping between typestates of the superclass and its subclasses.
 
 To showcase this, consider the following examples and classes with their protocols:
 
-```java
+```
 typestate A {
   Init = {
     void m1(): StateA
@@ -234,7 +230,7 @@ typestate A {
 }
 ```
 
-```java
+```  
 typestate B {
   Init = {
     void m1(): StateB
@@ -284,7 +280,7 @@ public static void main() {
 public static void playA(@Requires("Init") A a) {...}
 ```
 
-- If the method has no `@Requires` annotation, it expects an aliased reference. You can turn a linear reference into a shared (aliased) reference by assigning it to a different variable which will get the linear reference, while the old one becomes shared. The reason why one cannot just pass a linear reference to a parameter without `@Requires` annotation is that one would not be able to finish the protocol. In this example one must, at first, put the object `b` into another variable `a` and then pass `b` to the method. Below you can find an example:
+- If the method has no `@Requires` annotation, it expects either an aliased reference or a reference to an object that is in the `end` state (notice that a reference to an object that has completed its protocol can be seen as an aliased reference). You can turn a linear reference into a shared (aliased) reference by assigning it to a different variable which will get the linear reference, while the old one becomes shared. The reason why one cannot just pass a linear reference to a parameter without `@Requires` annotation is that one would not be able to finish the protocol. In this example one must, at first, put the object `b` into another variable `a` and then pass `b` to the method. Below you can find an example:
 
 ```java
 public static void main() {
@@ -310,14 +306,16 @@ java.util.Iterator=Iterator.protocol
 The tool also supports *stub files* ([a feature already present in the Checker Framework](https://checkerframework.org/manual/#stub)). A *stub file* is Java source code that omits method bodies and allows one to write annotations for a library when the code is not available to be edited.
 
 ```java
+import jatyc.lib.Ensures;
+
 package java.util;
 
 public interface List<E> {
-  @State("HasNext") Iterator<E> iterator();
+  @Ensures("HasNext") Iterator<E> iterator();
 } 
 ```
 
-In this example is shown the content of a *stub file* which provides an annotation for the iterator method in the List interface of the standard Java library. With the use of the `@State` annotation, we inform the type-checker that the returned iterator is a linear reference in the HasNext state.
+In this example is shown the content of a *stub file* which provides an annotation for the iterator method in the List interface of the standard Java library. With the use of the `@Ensures` annotation, we inform the type-checker that the returned iterator is a linear reference in the HasNext state.
 
 ## Non-linear mode
 
