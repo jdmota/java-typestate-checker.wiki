@@ -6,7 +6,6 @@
 - [@Typestate annotation](#typestate-annotation)
 - [Linearity and anytime methods](#linearity-and-anytime-methods)
 - [@Requires annotation](#requires-annotation)
-- [@Ensures annotation](#ensures-annotation)
 - [@State annotation](#state-annotation)
 - [Nullness checking](#nullness-checking)
 - [Protocol completion](#protocol-completion)
@@ -15,6 +14,7 @@
 - [Casts](#casts)
 - [Protocols for third-party libraries](#protocols-for-third-party-libraries)
 - [Non-linear mode](#non-linear-mode)
+<!-- [@Ensures annotation](#ensures-annotation) -->
 
 ## Protocols
 
@@ -104,7 +104,7 @@ void readFile(@Requires("Open") File file) {
 }
 ```
 
-## @Ensures annotation
+<!--## @Ensures annotation
 
 This annotation may be used in the parameters of method declarations to indicate in which states the object pointed by the parameter is left in after the method call. The annotation expects a string argument or an array of strings with the names of the states. If one uses the `@Requires` annotation without the `@Ensures` annotation in a parameter, then that method either needs to complete the protocol or pass that responsibility on. Parameters that use the `@Ensures` annotation need to be **final**.
 
@@ -112,7 +112,7 @@ This annotation may be used in the parameters of method declarations to indicate
 void readFile(@Requires("Open") @Ensures("Read") final File file) {
   file.read();
 }
-```
+```-->
 
 ## @State annotation
 
