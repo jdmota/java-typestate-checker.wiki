@@ -219,7 +219,7 @@ If a class extends another class with protocol, but does not include a `@Typesta
 
 ## Casts
 
-With support for subtyping, casts need to be handled. In Java, up and down-casts may occur explicitly and up-casts may occur implicitly when assigning to local variables or fields, passing objects to parameters or returning objects. Up and down casting isare only allowed between initial states or final `end` states, otherwise JATYC will not compile your programs.
+With support for subtyping, casts need to be handled. In Java, up and down-casts may occur explicitly and up-casts may occur implicitly when assigning to local variables or fields, passing objects to parameters or returning objects. Up and down casting are only allowed between initial or `end` states, otherwise JATYC will not compile your programs.
 
 To showcase this, consider the following examples and classes with their protocols:
 
