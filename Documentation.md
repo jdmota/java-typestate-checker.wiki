@@ -126,6 +126,13 @@ This annotation may be used in the return types of method declarations. It is si
 } 
 ```
 
+```java
+@State("Open") File newFile(@Requires("Init") File file) {
+  file.open();
+  return file;
+} 
+```
+
 ## Nullness checking
 
 Null pointer errors are very common in Java. Because of this, it is crucial for the typechecker to be able to detect these errors before runtime. For every object type used in a program, the type-checker assumes the type is not nullable (contrary to the default type system of Java). If one desires that a type be nullable, one can use the `@Nullable` annotation. The annotation may be used before any type, in variable declarations, in field declarations, in parameter declarations and in return types of methods. Nevertheless, the `@Nullable` annotation is not necessary in variable declarations nor in field declarations, assuming the field is initialized in the constructor and assuming it remains non-null.
@@ -212,7 +219,7 @@ If a class extends another class with protocol, but does not include a `@Typesta
 
 ## Casts
 
-With support for subtyping, casts need to be handled. In Java, up and down-casts may occur explicitly and up-casts may occur implicitly when assigning to local variables or fields, passing objects to parameters or returning objects. Up and down casting is only allowed between initial states or final states, otherwise JATYC will not compile your programs.
+With support for subtyping, casts need to be handled. In Java, up and down-casts may occur explicitly and up-casts may occur implicitly when assigning to local variables or fields, passing objects to parameters or returning objects. Up and down casting isare only allowed between initial states or final `end` states, otherwise JATYC will not compile your programs.
 
 To showcase this, consider the following examples and classes with their protocols:
 
