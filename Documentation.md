@@ -2,6 +2,7 @@
 
 ## Table of contents
 
+- [Installation](#installation)
 - [Protocols](#protocols)
 - [@Typestate annotation](#typestate-annotation)
 - [Nullness checking](#nullness-checking)
@@ -13,6 +14,16 @@
 - [Subtyping](#subtyping)
 - [Casts](#casts)
 - [Protocols for third-party libraries](#protocols-for-third-party-libraries)
+
+## Installation
+
+1. Make sure you have JDK 8 installed. We recommend the [OpenJDK distribution](https://adoptopenjdk.net/?variant=openjdk8&jvmVariant=hotspot).
+1. Clone this repository: `git clone https://github.com/jdmota/java-typestate-checker.git`
+1. Run the following command from the folder where the Java files you want to check are by replacing `REPO` with the appropriate path to the repository cloned in step 2.
+
+```sh
+java -jar REPO/dist/checker/checker.jar -classpath REPO/dist/jatyc.jar -processor jatyc.JavaTypestateChecker *.java
+```
 
 ## Protocols
 
