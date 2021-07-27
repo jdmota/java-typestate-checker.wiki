@@ -13,7 +13,6 @@
 - [Subtyping](#subtyping)
 - [Casts](#casts)
 - [Protocols for third-party libraries](#protocols-for-third-party-libraries)
-- [Non-linear mode](#non-linear-mode)
 
 ## Protocols
 
@@ -120,9 +119,9 @@ void main2() {
 
 By default, the tool ensures that objects with protocol are used linearly, this implies that there is only one reference that can be used to call methods on an object to change its state.
 
-By default, methods of a class without protocol are always available to be called. But to preserve soundness with regards to linearity, these methods cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
+By default, methods of a class without protocol and methods of a class with protocol that are not mentioned in the protocol are always available to be called. But to preserve soundness with regards to linearity, these methods cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
 
-On a shared (i.e. aliased) reference, only these kinds of methods (i.e. methods that are always available since they were inherited from a class without protocol), may be called.
+On a shared (i.e. aliased) reference, only these kinds of methods (i.e. methods that are always available), may be called.
 
 ## @Requires annotation
 
@@ -215,7 +214,7 @@ You may look at some [examples here](https://github.com/jdmota/java-typestate-ch
 
 ## Casts
 
-With support for subtyping, casts need to be handled. In Java, up and down-casts may occur explicitly and up-casts may occur implicitly when assigning to local variables or fields, passing objects to parameters or returning objects. Up and down casting are only allowed between initial or `end` states, otherwise JATYC will not compile your programs. This is due to the fact that currently there is no way to create a 1-to-1 mapping between typestates of the superclass and its subclasses.
+With support for subtyping, casts need to be handled. In Java, up and down-casts may occur explicitly and up-casts may occur implicitly when assigning to local variables or fields, passing objects to parameters or returning objects. Up and down casting are only allowed between initial or `end` states, otherwise JATYC will not compile your programs. This is due to the fact that currently there is no simple way to create a 1-to-1 mapping between typestates of the superclass and its subclasses.
 
 To showcase this, consider the following examples and classes with their protocols:
 
@@ -240,7 +239,6 @@ typestate B {
   }
 }
 ```
-
 
 ```java
 @Typestate("A")
@@ -316,7 +314,3 @@ public interface List<E> {
 ```
 
 In this example is shown the content of a *stub file* which provides an annotation for the iterator method in the List interface of the standard Java library. With the use of the `@Ensures` annotation, we inform the type-checker that the returned iterator is a linear reference in the HasNext state.
-
-## Non-linear mode
-
-In this mode, objects may be aliased. This is possible thanks to a language of assertions and an inference algorithm. This mode is highly experimental, including several limitations, and may not provide the same guarantees that the linear mode is able to provide. To use it, refer back to the [installation instructions](https://github.com/jdmota/java-typestate-checker#installation). To know how it works, please take a look at [this thesis](https://github.com/jdmota/java-typestate-checker/blob/master/docs/msc-thesis.pdf).
