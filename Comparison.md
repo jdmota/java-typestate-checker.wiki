@@ -2,7 +2,7 @@
 
 This table compares the checking capabilities between Mungo and our tool. Each line is justified by some tests, which include a `README.md` file with the results each tool outputs. On each test, the correct output is characterized by no errors being reported in `Ok.java` files and errors being reported in `NotOk.java` files.
 
-| Features    | Mungo | Java Typestate Checker | Tests |
+| Features    | Mungo Tool | Java Typestate Checker | Tests |
 | ----------- | -------------- | ---------------- | ------- |
 | Basic checking | ✔️ | ✔️ | [basic-checking][basic-checking]
 | Decisions on enumeration values | ✔️ | ✔️ | [basic-checking][basic-checking]
