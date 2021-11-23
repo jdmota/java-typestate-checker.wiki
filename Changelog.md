@@ -1,4 +1,4 @@
-- `3.0`: Added initial support for subtyping - WIP
+- `3.0`: Added initial support for subtyping - Nov 2021 [tag 3.0](https://github.com/jdmota/java-typestate-checker/tree/3.0)
 - `2.1`: Refactoring and fixes - Feb 2021 [28a0ac](https://github.com/jdmota/java-typestate-checker/tree/28a0acc90e5e3352ec20f8bbd71ab24383976a1e)
 - `2.0`: Second version (included experimental non-linear mode) - Dec 2020 [f091c5](https://github.com/jdmota/java-typestate-checker/tree/f091c5fe4f53ad85b2a6f763e185f186cb975137)
 - `1.1`: Refactoring and fixes - Oct 2020 [1c3a0d](https://github.com/jdmota/java-typestate-checker/tree/1c3a0d67a5b8381ccb7f5c042ed05ab4bb57b4a5)
