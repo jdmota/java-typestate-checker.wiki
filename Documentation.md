@@ -232,7 +232,7 @@ One can also create a class with protocol that extends a class without protocol.
 
 If a class extends another class with protocol, but does not include a `@Typestate` annotation, the subclass assumes by default the same protocol of its superclass.
 
-You may look at some [examples here](https://github.com/jdmota/java-typestate-checker/tree/master/examples/LivingBeingExample).
+You may look at some [examples here](https://github.com/jdmota/java-typestate-checker/tree/master/examples/living-being-example).
 
 ## Casts
 
