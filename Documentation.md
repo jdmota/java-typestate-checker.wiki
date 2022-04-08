@@ -139,11 +139,13 @@ void main2() {
 
 ## Linearity
 
-By default, the tool ensures that objects with protocol are used linearly, this implies that there is only one reference that can be used to call methods on an object to change its state.
+By default, the tool ensures that objects with protocol are used linearly, this implies that there is only one reference occurring in memory at any time that can be used to call methods on an object to change its state.
 
 By default, methods of a class without protocol and methods of a class with protocol that are not mentioned in the protocol are always available to be called. But to preserve soundness with regards to linearity, these methods cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
 
 On a shared (i.e. aliased) reference, only these kinds of methods (i.e. methods that are always available), may be called.
+
+To ensure linearity, every time a reference to an object is copied, all the copy but the last one are treated as shared references (they can only call methods that are not mentioned in the protocol). The last copy, instead, is treated as a linear reference and protocol methods can be called.
 
 ## @Requires annotation
 
@@ -226,11 +228,13 @@ In this example is defined a protocol for an iterator which may be *dropped* in 
 
 ## Subtyping
 
-The tool also has support for subtyping. This means that you may have a class with a protocol that extends another class with another protocol and the tool will ensure that the first protocol is a subtype of the second protocol.
+The tool also has support for subtyping. This means that you may have a class with a protocol that extends another class with another protocol and the tool will ensure that the first protocol is a subtype of the second one.  
 
 One can also create a class with protocol that extends a class without protocol. In the class without protocol, all the methods are available to be called and need to remain so in the subclass, which means that they cannot be mentioned in the protocol of the subclass.
 
 If a class extends another class with protocol, but does not include a `@Typestate` annotation, the subclass assumes by default the same protocol of its superclass.
+
+The algorithm for supporting protocol subtyping takes inspiration from the [synchronous subtyping one for session types](https://link.springer.com/chapter/10.1007/978-3-662-49674-9_52). The algorithm checks that: for each pair of input state (i.e. the ones defined in the protocol) input contravariance holds, i.e. the subtype can perform a set of input operations greater or equal to the one of the supertype; for each pair of output states (i.e. the ones reached after calling a non-void method and before receiving the returned value) output covariance holds, i.e. the supertype can perform a set of output operations greater or equal to the one of the subtype; both states of a pair are "end" state.
 
 You may look at some [examples here](https://github.com/jdmota/java-typestate-checker/tree/master/examples/living-being-example).
 
