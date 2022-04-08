@@ -33,7 +33,7 @@ To ensure these properties, typestated-objects must be used in a **linear way** 
 Currently, JaTyC has some limitations that we are working on:
 
 - Up/down casting are only allowed in the beginning or end of the protocols;
-- Missing subtyping of droppable states to “end” states;
+- Missing subtyping of droppable states to "end" states;
 - Elements of arrays are always nullable;
 - No overall support for generics (parametric types are non-linear and nullable by default);
 - No overall support for dealing with state changes in the presence of exceptions.
@@ -63,7 +63,7 @@ java -jar DOWNLOADS/checker-framework-3.14.0/checker/dist/checker.jar -classpath
 
 This tool requires that protocol specifications be associated with each Java class if one
 desires to check the behavior of instances of those classes. Protocol specifications are
-written in text files usually with the “.protocol” extension. Since these protocols resemble
+written in text files usually with the ".protocol" extension. Since these protocols resemble
 finite-state machines, they declare the states and the available transitions between those.
 Each specification must follow the following grammar. Note that id is a meta-variable
 ranging over values of the set of all the valid Java identifiers.
@@ -106,7 +106,7 @@ typestate Iterator {
 
 In this example is presented a protocol for a Java iterator. This protocol has two declared states, HasNext and Next and the implicit end state. In the HasNext state, only the hasNext method is available to be called (line 3). In the Next state, both hasNext and next methods are available (lines 6 and 7). When the hasNext method is called, and if it returns true, the iterator transits to the Next state. If the method returns false, the iterator transits to the end state. When the next is called, the iterator transits to the HasNext state.
 
-Please note that protocol files should include a “package” statement at the top just like Java classes (if they do not belong to the default package), so that the resolution of types works. An example may be found [here](https://github.com/jdmota/java-typestate-checker/tree/master/examples/removable-iterator-with-packages).
+Please note that protocol files should include a "package" statement at the top just like Java classes (if they do not belong to the default package), so that the resolution of types works. An example may be found [here](https://github.com/jdmota/java-typestate-checker/tree/master/examples/removable-iterator-with-packages).
 
 ## @Typestate annotation
 
@@ -170,11 +170,11 @@ Furthermore, if a class has a protocol, we use that information to know which me
 
 By default, the tool ensures that objects with protocol are used linearly, this implies that there is only one reference occurring in memory at any given time that can be used to call methods on an object to change its state.
 
-By default, methods of a class without protocol and methods of a class with protocol that are not mentioned in the protocol are always available to be called. We call these “anytime methods”. But to preserve soundness with regards to linearity, these methods cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
+By default, methods of a class without protocol and methods of a class with protocol that are not mentioned in the protocol are always available to be called. We call these "anytime methods". But to preserve soundness with regards to linearity, these methods cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
 
 On a shared (i.e. aliased) reference, only these kinds of methods (i.e. methods that are always available), may be called.
 
-To ensure linear use of objects, every time a reference to an object is assigned to a local variable, field, parameter, the previous variable is given the “shared type”, and the new variable is given the “linear type”. In other words, methods that modify state can then only be called through the new variable, while the old variable only allows for “anytime” methods to be called.
+To ensure linear use of objects, every time a reference to an object is assigned to a local variable, field, parameter, the previous variable is given the "shared type", and the new variable is given the "linear type". In other words, methods that modify state can then only be called through the new variable, while the old variable only allows for "anytime" methods to be called.
 
 ## @Requires annotation
 
@@ -259,7 +259,7 @@ In this example is defined a protocol for an iterator which may be *dropped* in 
 
 The tool also has support for subtyping. This means that you may have a class with a protocol that extends another class with another protocol and the tool will ensure that the first protocol is a subtype of the second one.  
 
-One can also create a class with protocol that extends a class without protocol. In the class without protocol, all the methods are available to be called and need to remain so in the subclass, which means that they cannot be mentioned in the protocol of the subclass. In other words, “anytime” methods should remain “anytime” in subclasses.
+One can also create a class with protocol that extends a class without protocol. In the class without protocol, all the methods are available to be called and need to remain so in the subclass, which means that they cannot be mentioned in the protocol of the subclass. In other words, "anytime" methods should remain "anytime" in subclasses.
 
 If a class extends another class with protocol, but does not include a `@Typestate` annotation, the subclass assumes by default the same protocol of its superclass.
 
