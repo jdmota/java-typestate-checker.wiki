@@ -2,7 +2,9 @@
 
 ## Table of contents
 
-- [Installation](#installation)
+- [Introduction](#introduction)
+- [Installation via git](#installation-via-git)
+- [Manual installation](#manual-installation)
 - [Protocols](#protocols)
 - [@Typestate annotation](#typestate-annotation)
 - [Nullness checking](#nullness-checking)
@@ -15,11 +17,32 @@
 - [Casts](#casts)
 - [Protocols for third-party libraries](#protocols-for-third-party-libraries)
 
+## Introduction
+
+**JaTyC** is a plugin for the Checker Framework that allows one to statically check that class methods are called in a prescribed order, specified in a protocol file associated with that Java class with a `@Typestate` annotation.
+
+It is a purely transparent checker meaning that it does not modify the baseline Java compilation. As far as we tested, **JaTyC verifies Java source code compatible with version 8**.
+
+JaTyC provides the following guarantees:
+- **Protocol compliance**: objects are used according to their protocols (typestates);
+- **Protocol completion**: protocols reach the end state (assuming the program terminates without exceptions);
+- Null-pointer exceptions are not raised (in the code we can inspect).
+
+To ensure these properties, typestated-objects must be used in a **linear way** (i.e. state changes can only be performed via a single object reference).
+
+Currently, JaTyC has some limitations that we are working on:
+
+- Up/down casting are only allowed in the beginning or end of the protocols;
+- Missing subtyping of droppable states to “end” states;
+- Elements of arrays are always nullable;
+- No overall support for generics (parametric types are non-linear and nullable by default);
+- No overall support for dealing with state changes in the presence of exceptions.
+
 ## Installation via git
 
 1. Make sure you have JDK 8 installed. We recommend the [OpenJDK distribution](https://adoptopenjdk.net/?variant=openjdk8&jvmVariant=hotspot).
-1. Clone this repository: `git clone https://github.com/jdmota/java-typestate-checker.git`
-1. Run the following command from the folder where the Java files you want to check are by replacing `REPO` with the appropriate path to the repository cloned in step 2.
+2. Clone this repository: `git clone https://github.com/jdmota/java-typestate-checker.git`
+3. Run the following command from the folder where the Java files you want to check are by replacing `REPO` with the appropriate path to the repository cloned in step 2.
 
 ```sh
 java -jar REPO/dist/checker/checker.jar -classpath REPO/dist/jatyc.jar -processor jatyc.JavaTypestateChecker *.java
@@ -28,9 +51,9 @@ java -jar REPO/dist/checker/checker.jar -classpath REPO/dist/jatyc.jar -processo
 ## Manual installation
 
 1. Recall that you must have JDK 8 installed. We recommend the [OpenJDK distribution](https://adoptopenjdk.net/?variant=openjdk8&jvmVariant=hotspot).
-1. Download and extract [checker-framework-3.14.0.zip](https://github.com/typetools/checker-framework/releases/tag/checker-framework-3.14.0).
-1. Download [jatyc.jar](https://github.com/jdmota/java-typestate-checker/releases/tag/3.0).
-1. Run the following command from the folder where the Java files you want to check are by replacing `DOWNLOADS` with the appropriate path containing the files downloaded in steps 2 and 3.
+2. Download and extract [checker-framework-3.14.0.zip](https://github.com/typetools/checker-framework/releases/tag/checker-framework-3.14.0).
+3. Download [jatyc.jar](https://github.com/jdmota/java-typestate-checker/releases/tag/3.0).
+4. Run the following command from the folder where the Java files you want to check are by replacing `DOWNLOADS` with the appropriate path containing the files downloaded in steps 2 and 3.
 
 ```sh
 java -jar DOWNLOADS/checker-framework-3.14.0/checker/dist/checker.jar -classpath DOWNLOADS/jatyc.jar -processor jatyc.JavaTypestateChecker *.java
@@ -65,7 +88,7 @@ Protocols may start with a package statement and zero or more import statements.
 
 Following that, the keyword *typestate* must be used, followed by the name of the protocol. The name is used only for presentation purposes when reporting errors and does not need to match the file name. After the name, between curly brackets, zero or more named states may be declared. No state may be called *end*. The *end* state is the final state which is always implicit in the protocols and allows for no method calls. The initial state in the protocol is the first declared. If no state is declared, end is simultaneously the first and final state.
 
-For each state, a set of methods which are allowed on that state may be declared. Each method in the protocol is composed by a return type, a list between parentheses of the types of the parameters separated by commas, and the state to which the method transits to in that given state. The destination state may be a name of another declared state, an anonymous state (i.e. a state declaration starting and ending with curly brackets), or a decision state. Each decision state is composed of pairs. For each pair, the first component is the name of a value from an enumeration or a boolean literal, depending on if the method returns an enumeration or a boolean value. The second component indicates to which state the method transits to depending on the return value of the method call, which may be the name of a state or an anonymous state.
+For each state, a set of methods which are allowed in that state may be declared. Each method in the protocol is composed by a return type, a list between parentheses of the types of the parameters separated by commas, and the state to which the method transits to in that given state. The destination state may be a name of another declared state, an anonymous state (i.e. a state declaration starting and ending with curly brackets), or a decision state. Each decision state is composed of pairs. For each pair, the first component is the name of a value from an enumeration or a boolean literal, depending on if the method returns an enumeration or a boolean value. The second component indicates to which state the method transits to depending on the return value of the method call, which may be the name of a state or an anonymous state.
 
 Additionally, each state may optionally include a *droppable* transition. This is a special transition that happens implicitly when an object is no longer used, which moves the object’s state to the final state. This feature will be further explained later.
 
@@ -83,17 +106,19 @@ typestate Iterator {
 
 In this example is presented a protocol for a Java iterator. This protocol has two declared states, HasNext and Next and the implicit end state. In the HasNext state, only the hasNext method is available to be called (line 3). In the Next state, both hasNext and next methods are available (lines 6 and 7). When the hasNext method is called, and if it returns true, the iterator transits to the Next state. If the method returns false, the iterator transits to the end state. When the next is called, the iterator transits to the HasNext state.
 
+Please note that protocol files should include a “package” statement at the top just like Java classes (if they do not belong to the default package), so that the resolution of types works. An example may be found [here](https://github.com/jdmota/java-typestate-checker/tree/master/examples/removable-iterator-with-packages).
+
 ## @Typestate annotation
 
-To associate a protocol with a Java class, the *@Typestate* annotation should be placed on top of the class declaration. The annotation accepts one string argument which is the path, relative to the class file, to the protocol file. The `.protocol` extension may be omitted.
+To associate a protocol with a Java class, the *@Typestate* annotation should be placed on top of the class declaration. The annotation accepts one string argument: the **relative path from the class file** to the protocol file. The `.protocol` extension may be omitted.
 
 ```java
-@Typestate("Iterator.protocol")
+@Typestate("./protocols/Iterator.protocol")
 public class Iterator { ... } 
 ```
 
 ```java
-@Typestate("Iterator")
+@Typestate("./protocols/Iterator")
 public class Iterator { ... } 
 ```
 
@@ -106,13 +131,15 @@ while (it.hasNext()) {
 }
 ```
 
+An example may also be found [here](https://github.com/jdmota/java-typestate-checker/tree/master/examples/removable-iterator-with-packages).
+
 ## Nullness checking
 
 Null pointer errors are very common in Java. Because of this, it is crucial for the typechecker to be able to detect these errors before runtime. For every object type used in a program, the type-checker assumes the type is not nullable (contrary to the default type system of Java). If one desires that a type be nullable, one can use the @Nullable annotation. This design choice follows what other tools do (like the [Nullness Checker](https://checkerframework.org/manual/#nullness-checker)) and we believe it reduces the amount of errors and annotations that would need to be added for current code to be accepted.
 
 The annotation may be used before any type, in variable declarations, in field declarations, in parameter declarations and in return types of methods. Nevertheless, the @Nullable annotation is not necessary in variable declarations nor in field declarations, assuming the field is immediately initialized in the constructor and assuming it remains non-null.
 
-The type-checker then ensures that no operations that could raise a null pointer error are performed. The only exception is that we cannot check code from external libraries, just the code of your project. To avoid potential null-pointer errors from occurring when working with libraries, we assume that methods from those libraries may return `null`.
+The type-checker then ensures that no operations that could raise a null pointer error are performed. The only exception is that we cannot check code from external libraries, just the code of your project. To avoid potential null-pointer errors from occurring when working with libraries, we assume that methods from those libraries may return `null`. Nonetheless, *stub files* can be used to augment the types of parameters and return values in methods of interfaces. See [Protocols for third-party libraries](#protocols-for-third-party-libraries).
 
 Additionally, the type-checker is able to refine the type of nullable values when a comparison with `null` is made in if statements or in the conditions of loops.
 
@@ -137,15 +164,17 @@ void main2() {
 }
 ```
 
+Furthermore, if a class has a protocol, we use that information to know which methods are called before other ones. This allows us to avoid reporting nullness errors if we know that an initializing method was necessarily called before another one that reads from a given field.
+
 ## Linearity
 
-By default, the tool ensures that objects with protocol are used linearly, this implies that there is only one reference occurring in memory at any time that can be used to call methods on an object to change its state.
+By default, the tool ensures that objects with protocol are used linearly, this implies that there is only one reference occurring in memory at any given time that can be used to call methods on an object to change its state.
 
-By default, methods of a class without protocol and methods of a class with protocol that are not mentioned in the protocol are always available to be called. But to preserve soundness with regards to linearity, these methods cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
+By default, methods of a class without protocol and methods of a class with protocol that are not mentioned in the protocol are always available to be called. We call these “anytime methods”. But to preserve soundness with regards to linearity, these methods cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
 
 On a shared (i.e. aliased) reference, only these kinds of methods (i.e. methods that are always available), may be called.
 
-To ensure linearity, every time a reference to an object is copied, all the copy but the last one are treated as shared references (they can only call methods that are not mentioned in the protocol). The last copy, instead, is treated as a linear reference and protocol methods can be called.
+To ensure linear use of objects, every time a reference to an object is assigned to a local variable, field, parameter, the previous variable is given the “shared type”, and the new variable is given the “linear type”. In other words, methods that modify state can then only be called through the new variable, while the old variable only allows for “anytime” methods to be called.
 
 ## @Requires annotation
 
@@ -230,13 +259,13 @@ In this example is defined a protocol for an iterator which may be *dropped* in 
 
 The tool also has support for subtyping. This means that you may have a class with a protocol that extends another class with another protocol and the tool will ensure that the first protocol is a subtype of the second one.  
 
-One can also create a class with protocol that extends a class without protocol. In the class without protocol, all the methods are available to be called and need to remain so in the subclass, which means that they cannot be mentioned in the protocol of the subclass.
+One can also create a class with protocol that extends a class without protocol. In the class without protocol, all the methods are available to be called and need to remain so in the subclass, which means that they cannot be mentioned in the protocol of the subclass. In other words, “anytime” methods should remain “anytime” in subclasses.
 
 If a class extends another class with protocol, but does not include a `@Typestate` annotation, the subclass assumes by default the same protocol of its superclass.
 
-The algorithm for supporting protocol subtyping takes inspiration from the [synchronous subtyping one for session types](https://link.springer.com/chapter/10.1007/978-3-662-49674-9_52). The algorithm checks that: for each pair of input state (i.e. the ones defined in the protocol) input contravariance holds, i.e. the subtype can perform a set of input operations greater or equal to the one of the supertype; for each pair of output states (i.e. the ones reached after calling a non-void method and before receiving the returned value) output covariance holds, i.e. the supertype can perform a set of output operations greater or equal to the one of the subtype; both states of a pair are "end" state.
+The algorithm for supporting protocol subtyping takes inspiration from the [synchronous subtyping one for session types](https://link.springer.com/chapter/10.1007/978-3-662-49674-9_52). It builds graphs from the protocols to be checked, traverses them by firing common input/output operations and marks each encountered pair of states. Notice that, in our setting, input operations are represented by method calls, while output operations by values returned by them. We mark pairs of states if: (i) both are input states and input contravariance holds, i.e. the subtype can perform a set of input operations greater or equal to the one of the supertype, (ii) both are output states and output covariance holds, i.e. the supertype can perform a set of output operations greater or equal to the one of the subtype, (iii) both states are end states. The algorithm stops when either all reachable pairs have been marked (subtyping holds) or a pair of states does not satisfy any of the above conditions (subtyping does not hold). Since Java does not support inheritance in enumeration classes, we have to consider all enumeration values as potentially returnable and, consequently, all should be included in the protocol. Because of this, output covariance always holds (in our setting all outputs are invariant).
 
-You may look at some [examples here](https://github.com/jdmota/java-typestate-checker/tree/master/examples/living-being-example).
+You may look at some [examples here](https://github.com/jdmota/java-typestate-checker/tree/master/examples/living-being-example) of classes that inherit from others.
 
 ## Casts
 
@@ -339,4 +368,4 @@ public interface List<E> {
 } 
 ```
 
-In this example is shown the content of a *stub file* which provides an annotation for the iterator method in the List interface of the standard Java library. With the use of the `@Ensures` annotation, we inform the type-checker that the returned iterator is a linear reference in the HasNext state.
+In this example is shown the content of a *stub file* which provides an annotation for the iterator method in the List interface of the standard Java library. With the use of the `@Ensures` annotation, we inform the type-checker that the returned iterator is a linear reference in the `HasNext` state.
