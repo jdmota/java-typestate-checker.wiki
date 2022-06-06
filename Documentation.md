@@ -16,6 +16,7 @@
 - [Subtyping](#subtyping)
 - [Casts](#casts)
 - [Protocols for third-party libraries](#protocols-for-third-party-libraries)
+- [Suppressing errors or warnings](#suppressing-errors-or-warnings)
 
 ## Introduction
 
