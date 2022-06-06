@@ -369,3 +369,16 @@ public interface List<E> {
 ```
 
 In this example is shown the content of a *stub file* which provides an annotation for the iterator method in the List interface of the standard Java library. With the use of the `@Ensures` annotation, we inform the type-checker that the returned iterator is a linear reference in the `HasNext` state.
+
+## Suppressing errors or warnings
+
+To suppress any errors or warnings, one may use the `@SuppressWarnings("all")` annotation on the method or class where error/warning messages should be suppressed, an in the following example.
+
+```java
+public class Tasks {
+  @SuppressWarnings("all")
+  private Object makeDescription() {
+    return null;
+  }
+}
+```
