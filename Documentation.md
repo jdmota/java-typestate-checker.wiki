@@ -20,7 +20,7 @@
 
 ## Introduction
 
-**JaTyC** is a plugin for the Checker Framework that allows one to statically check that class methods are called in a prescribed order, specified in a protocol file associated with that Java class with a `@Typestate` annotation.
+**JaTyC** is a plugin for the [Checker Framework](https://checkerframework.org/) that allows one to statically check that class methods are called in a prescribed order, specified in a protocol file associated with that Java class with a `@Typestate` annotation.
 
 It is a purely transparent checker meaning that it does not modify the baseline Java compilation. As far as we tested, **JaTyC verifies Java source code compatible with version 8**.
 
