@@ -3,8 +3,7 @@
 ## Table of contents
 
 - [Introduction](#introduction)
-- [Installation via git](#installation-via-git)
-- [Manual installation](#manual-installation)
+- [Installation](#installation)
 - [Protocols](#protocols)
 - [@Typestate annotation](#typestate-annotation)
 - [Nullness checking](#nullness-checking)
@@ -33,32 +32,13 @@ To ensure these properties, typestated-objects must be used in a **linear way** 
 
 Currently, JaTyC has some limitations that we are working on:
 
-- Up/down casting are only allowed in the beginning or end of the protocols;
-- Missing subtyping of droppable states to "end" states;
 - Elements of arrays are always nullable;
 - No overall support for generics (parametric types are non-linear and nullable by default);
 - No overall support for dealing with state changes in the presence of exceptions.
 
-## Installation via git
+## Installation
 
-1. Make sure you have JDK 8 installed. We recommend the [OpenJDK distribution](https://adoptopenjdk.net/?variant=openjdk8&jvmVariant=hotspot).
-2. Clone this repository: `git clone https://github.com/jdmota/java-typestate-checker.git`
-3. Run the following command from the folder where the Java files you want to check are by replacing `REPO` with the appropriate path to the repository cloned in step 2.
-
-```sh
-java -jar REPO/dist/checker/checker.jar -classpath REPO/dist/jatyc.jar -processor jatyc.JavaTypestateChecker *.java
-```
-
-## Manual installation
-
-1. Recall that you must have JDK 8 installed. We recommend the [OpenJDK distribution](https://adoptopenjdk.net/?variant=openjdk8&jvmVariant=hotspot).
-2. Download and extract [checker-framework-3.14.0.zip](https://github.com/typetools/checker-framework/releases/tag/checker-framework-3.14.0).
-3. Download [jatyc.jar](https://github.com/jdmota/java-typestate-checker/releases/tag/3.0).
-4. Run the following command from the folder where the Java files you want to check are by replacing `DOWNLOADS` with the appropriate path containing the files downloaded in steps 2 and 3.
-
-```sh
-java -jar DOWNLOADS/checker-framework-3.14.0/checker/dist/checker.jar -classpath DOWNLOADS/jatyc.jar -processor jatyc.JavaTypestateChecker *.java
-```
+Check out the [README file](https://github.com/jdmota/java-typestate-checker#readme) for the appropriate installation instructions for the current version of JaTyC.
 
 ## Protocols
 
@@ -270,9 +250,7 @@ You may look at some [examples here](https://github.com/jdmota/java-typestate-ch
 
 ## Casts
 
-With support for subtyping, casts need to be handled. In Java, up and down-casts may occur explicitly and up-casts may occur implicitly when assigning to local variables or fields, passing objects to parameters or returning objects. Up and down casting are only allowed between initial or `end` states, otherwise JATYC will not compile your programs. This is due to the fact that currently there is no simple way to create a 1-to-1 mapping between typestates of the superclass and its subclasses.
-
-To showcase this, consider the following examples and classes with their protocols:
+With support for subtyping, casts need to be handled. In Java, up and down-casts may occur explicitly and up-casts may occur implicitly when assigning to local variables or fields, passing objects to parameters or returning objects. To showcase this, consider the following examples and classes with their protocols:
 
 ```
 typestate A {
@@ -315,7 +293,7 @@ When passing a typestate-endowed object to a method call, 3 possibilities may oc
 
 ```java
 public static void main() {
-  A a = new B(); // Up-cast allowed because the object is in the initial state
+  A a = new B();
   a.m1();
   playA(a);
 }
@@ -323,12 +301,12 @@ public static void main() {
 public static void playA(@Requires("StateA") A a) {...}
 ```
 
-- The method requires an object of a superclass. Since an implicit up-cast is performed, one has to provide the `@Requires` annotation with the initial/end state (and the object to be up-casted must be in the initial/end state). Below you can find an example:
+- The method requires an object of a superclass and an implicit up-cast is performed.
 
 ```java
 public static void main() {
   B b = new B();
-  playA(b); // Up-cast allowed because the object is in the initial state
+  playA(b);
 }
 
 public static void playA(@Requires("Init") A a) {...}
