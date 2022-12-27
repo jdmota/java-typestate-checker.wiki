@@ -34,7 +34,8 @@ Currently, JaTyC has some limitations that we are working on:
 
 - Elements of arrays are always nullable;
 - No overall support for generics (parametric types are non-linear and nullable by default);
-- No overall support for dealing with state changes in the presence of exceptions;
+- No overall support for dealing with state changes in the presence of exceptions (if an exception occurs, an object may be left in an inconsistent state which the static analysis will not detect);
+- No support for interface multiple inheritance (using is undefined behavior);
 - [Anytime methods](#linearity) cannot write to fields.
 
 ## Installation
