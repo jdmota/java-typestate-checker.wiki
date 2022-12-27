@@ -21,7 +21,7 @@
 
 **JaTyC** is a plugin for the [Checker Framework](https://checkerframework.org/) that allows one to statically check that class methods are called in a prescribed order, specified in a protocol file associated with that Java class with a `@Typestate` annotation.
 
-It is a purely transparent checker meaning that it does not modify the baseline Java compilation. As far as we tested, **JaTyC verifies Java source code compatible with version 8**.
+It is a purely transparent checker meaning that it does not modify the baseline Java compilation. As far as we tested, **JaTyC verifies Java source code compatible with version 8 and 11**.
 
 JaTyC provides the following guarantees:
 - **Protocol compliance**: objects are used according to their protocols (typestates);
@@ -34,7 +34,8 @@ Currently, JaTyC has some limitations that we are working on:
 
 - Elements of arrays are always nullable;
 - No overall support for generics (parametric types are non-linear and nullable by default);
-- No overall support for dealing with state changes in the presence of exceptions.
+- No overall support for dealing with state changes in the presence of exceptions;
+- [Anytime methods](#linearity) cannot write to fields.
 
 ## Installation
 
