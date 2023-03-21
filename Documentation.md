@@ -19,14 +19,15 @@
 
 ## Introduction
 
-**JaTyC** is a plugin for the [Checker Framework](https://checkerframework.org/) that allows one to statically check that class methods are called in a prescribed order, specified in a protocol file associated with that Java class with a `@Typestate` annotation.
+The **Java Typestate Checker (JaTyC)** is a tool that verifies Java source code with respect to typestates. A typestate defines the object's states, the methods that can be safely called in each state, and the states resulting from the calls. The tool statically verifies that when a Java program runs: sequences of method calls obey to object's protocols; objects' protocols are completed; null-pointer exceptions are not raised; subclasses' instances respect the protocol of their superclasses.
 
-It is a purely transparent checker meaning that it does not modify the baseline Java compilation. As far as we tested, **JaTyC verifies Java source code compatible with version 8 and 11**.
+**JaTyC** is implemented as a plugin for the [Checker Framework](https://checkerframework.org/). It is a purely transparent checker meaning that it does not modify the baseline Java compilation. As far as we tested, **JaTyC verifies Java source code compatible with version 8 and 11**.
 
-JaTyC provides the following guarantees:
+JaTyC provides the following static guarantees:
 - **Protocol compliance**: objects are used according to their protocols (typestates);
 - **Protocol completion**: protocols reach the end state (assuming the program terminates without exceptions);
-- Null-pointer exceptions are not raised (in the code we can inspect).
+- Null-pointer exceptions are not raised (in the code we can inspect);
+- The protocols of subclasses allow all the behavior provided by the protocol of the superclass.
 
 To ensure these properties, typestated-objects must be used in a **linear way** (i.e. state changes can only be performed via a single object reference).
 
