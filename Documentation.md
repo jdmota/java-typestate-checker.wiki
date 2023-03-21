@@ -19,7 +19,7 @@
 
 ## Introduction
 
-The **Java Typestate Checker (JaTyC)** is a tool that verifies Java source code with respect to typestates. A typestate defines the object's states, the methods that can be safely called in each state, and the states resulting from the calls. The tool statically verifies that when a Java program runs: sequences of method calls obey to object's protocols; objects' protocols are completed; null-pointer exceptions are not raised; subclasses' instances respect the protocol of their superclasses.
+The **Java Typestate Checker (JaTyC)** is a tool that verifies Java source code with respect to typestates. A typestate is associated with a Java class with the `@Typestate` annotation and defines: the object's states, the methods that can be safely called in each state, and the states resulting from the calls. The tool statically verifies that when a Java program runs: sequences of method calls obey to object's protocols; objects' protocols are completed; null-pointer exceptions are not raised; subclasses' instances respect the protocol of their superclasses.
 
 **JaTyC** is implemented as a plugin for the [Checker Framework](https://checkerframework.org/). It is a purely transparent checker meaning that it does not modify the baseline Java compilation. As far as we tested, **JaTyC verifies Java source code compatible with version 8 and 11**.
 
