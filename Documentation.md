@@ -332,11 +332,13 @@ public static void playA(A a) {...}
 
 Since classes belonging to those third-party libraries might not be associated with protocol specifications, the tool allows one to associate protocol files with classes or interfaces in a configuration file.
 
-The content of this configuration file follows the same syntax of `.properties` files, commonly used in the Java community. Each line in the file is a mapping from a key to a value. In this instance, the key is the full qualified name of a class or interface and the value is the path (relative to the configuration file) of the protocol file.
+The content of this configuration file follows the same syntax of `.properties` files, commonly used in the Java community. Each line in the file is a mapping from a key to a value. In this instance, the key is the full qualified name of a class or interface and the value is the path (relative to the configuration file) of the protocol file. An example follows.
 
 ```
 java.util.Iterator=Iterator.protocol
 ```
+
+To use a configuration file, add the `-AconfigFile=PATH_TO_FILE` option.
 
 The tool also supports *stub files* ([a feature already present in the Checker Framework](https://checkerframework.org/manual/#stub)). A *stub file* is Java source code that omits method bodies and allows one to write annotations for a library when the code is not available to be edited.
 
