@@ -154,7 +154,7 @@ Furthermore, if a class has a protocol, we use that information to know which me
 
 By default, the tool ensures that objects with protocol are used linearly, this implies that there is only one reference occurring in memory at any given time that can be used to call methods on an object to change its state.
 
-By default, methods of a class without protocol and methods of a class with protocol that are not mentioned in the protocol are always available to be called. We call these "anytime methods". But to preserve soundness with regards to linearity, these methods cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
+By default, methods of a class without protocol and methods of a class with protocol that are not mentioned in the protocol are always available to be called. We call these **anytime methods**. But to preserve soundness with regards to linearity, these methods cannot modify the fields of that object and cannot change the states of objects referenced by those fields.
 
 On a shared (i.e. aliased) reference, only these kinds of methods (i.e. methods that are always available), may be called.
 
