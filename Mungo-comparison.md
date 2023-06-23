@@ -7,7 +7,7 @@ This table compares the checking capabilities between Mungo and our tool. Each l
 | Basic checking | ✔️ | ✔️ | [basic-checking][basic-checking]
 | Decisions on enumeration values | ✔️ | ✔️ | [basic-checking][basic-checking]
 | Decisions on boolean values |  | ✔️ | [boolean-decision][boolean-decision]
-| @State |  | ✔️ | [state-refinement][state-refinement]
+| `@Requires` `@Ensures` |  | ✔️ | [state-refinement][state-refinement]
 | Nullness checking | 🟨 [1] | ✔️ | [nullness-checking][nullness-checking]
 | Linearity checking | 🟨 [2, 3] | ✔️ | [linearity-checking][linearity-checking], [linearity-checking-corner-cases][linearity-checking-corner-cases]
 | Force protocol completion | 🟨 [4] | ✔️ | [protocol-completion][protocol-completion], [protocol-completion-corner-cases][protocol-completion-corner-cases]
