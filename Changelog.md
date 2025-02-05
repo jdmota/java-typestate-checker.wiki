@@ -1,4 +1,5 @@
 - `master`
+- `3.1`: Typestate Trees update - Nov 2024 [tag 3.1](https://github.com/jdmota/java-typestate-checker/tree/3.1)
   - Up/down casting now allowed from any state (not just in the beginning or end of the protocols)
   - Droppable states are now subtypes of "end" states
   - Several fixes
